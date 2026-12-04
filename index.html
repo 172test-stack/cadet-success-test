@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Det 172 Cadet Success — Upgraded Preview</title>
+<style>
+  :root {
+    --bg: #0d0e11;
+    --surface: #16181d;
+    --surface-2: #1f2229;
+    --red: #c8102e;
+    --red-hover: #e01838;
+    --text: #f2f4f8;
+    --muted: #9aa1b2;
+    --border: #2a2e38;
+    --gold: #f5b841;
+    --green: #2ecc71;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(180deg, #000000 0%, rgba(13,14,17,0.95) 100%);
+    border-bottom: 2px solid var(--red);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: var(--red);
+    color: #fff;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+  }
+  .brand h1 { font-size: 1.15rem; font-weight: 700; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.15s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .cadet-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .cadet-pill input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 110px;
+    font-weight: 600;
+    outline: none;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(120deg, #1b070b 0%, #16181d 60%, #101216 100%);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--red);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero h2 { font-size: 1.5rem; margin-bottom: 6px; }
+  .hero p { color: var(--muted); max-width: 620px; font-size: 0.95rem; }
+  .badge-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .badge {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge.unlocked {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(245, 184, 65, 0.1);
+  }
+
+  /* STREAMING CATALOG (NESTFLIX STYLE) */
+  .catalog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .filter-chip.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .row-title {
+    font-size: 1.1rem;
+    margin: 22px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .media-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .media-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+  }
+  .card-thumb {
+    height: 110px;
+    background: linear-gradient(135deg, #27090f, #1b1e26);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #fff;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .card-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--red);
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-body h4 { font-size: 1rem; margin-bottom: 6px; }
+  .card-body p { font-size: 0.85rem; color: var(--muted); }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--red);
+    border-radius: 10px;
+    max-width: 560px;
+    width: 100%;
+    padding: 24px;
+  }
+  .modal h3 { margin-bottom: 8px; font-size: 1.3rem; }
+  .modal .meta { color: var(--red); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; }
+  .modal p { color: var(--text); font-size: 0.95rem; margin-bottom: 16px; }
+
+  /* CHALLENGE ARENA */
+  .arena-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .arena-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-group { display: flex; gap: 16px; font-weight: 700; font-size: 0.95rem; }
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .option-btn:hover { border-color: var(--red); }
+  .option-btn.correct { background: rgba(46, 204, 113, 0.18); border-color: var(--green); }
+  .option-btn.wrong { background: rgba(200, 16, 46, 0.25); border-color: var(--red); }
+
+  /* LOCAL MEMO FORMATTER (NEVERUPLOAD STYLE) */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 820px) { .tool-grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field textarea {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  .memo-preview {
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    padding: 28px;
+    border-radius: 6px;
+    min-height: 360px;
+    white-space: pre-wrap;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .btn-primary:hover { background: var(--red-hover); }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">DET 172</span>
+    <h1>Cadet Success Hub</h1>
+  </div>
+  <nav>
+    <button class="tab-btn active" onclick="switchTab('catalog', this)">Knowledge Catalog</button>
+    <button class="tab-btn" onclick="switchTab('arena', this)">Challenge Arena</button>
+    <button class="tab-btn" onclick="switchTab('memo', this)">Tongue &amp; Quill Tool</button>
+  </nav>
+  <div class="cadet-pill">
+    <span>Callsign:</span>
+    <input id="callsignInput" value="C/Blazer" onchange="saveProfile()" />
+    <span id="xpDisplay" style="color:var(--gold);font-weight:700;">0 XP</span>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h2>Blazer Corps Local-First Training Portal</h2>
+      <p>Zero server uploads, zero cadet PII. Browse Warrior Knowledge like a streaming catalog, run timed Blitz Sorties for your flight, and format official AFROTC memos directly in your browser.</p>
+      <div class="badge-strip" id="badgeStrip"></div>
+    </div>
+    <div>
+      <button class="btn-primary" onclick="switchTab('arena', document.querySelectorAll('.tab-btn')[1])">Launch Blitz Sortie</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: STREAMING-STYLE KNOWLEDGE CATALOG -->
+  <section id="catalog" class="section active">
+    <div class="catalog-controls">
+      <input class="search-box" id="catalogSearch" placeholder="Search ranks, creeds, MAJCOMs, writing rules, Det 172 media..." oninput="renderCatalog()" />
+      <button class="filter-chip active" onclick="setFilter('All', this)">All Channels</button>
+      <button class="filter-chip" onclick="setFilter('Warrior Knowledge', this)">Warrior Knowledge</button>
+      <button class="filter-chip" onclick="setFilter('Ranks & MAJCOMs', this)">Ranks &amp; MAJCOMs</button>
+      <button class="filter-chip" onclick="setFilter('AF Writing', this)">AF Writing</button>
+      <button class="filter-chip" onclick="setFilter('Det 172 Media', this)">@det172blazercorps</button>
+    </div>
+    <div id="catalogContainer"></div>
+  </section>
+
+  <!-- TAB 2: CHALLENGE ARENA -->
+  <section id="arena" class="section">
+    <div class="arena-box">
+      <div class="arena-top">
+        <div class="stat-group">
+          <span>Mode: <strong style="color:var(--red);">60s Blitz Sortie</strong></span>
+          <span>Timer: <strong id="timerDisplay">60s</strong></span>
+          <span>Score: <strong id="scoreDisplay">0</strong></span>
+        </div>
+        <button class="btn-primary" onclick="startSortie()">Start / Reset Sortie</button>
+      </div>
+      <div id="quizArea">
+        <p style="color:var(--muted);">Click <strong>Start / Reset Sortie</strong> to test your Det 172, Air Force, and Space Force knowledge against the clock.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CLIENT-SIDE TONGUE & QUILL MEMO FORMATTER -->
+  <section id="memo" class="section">
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-bottom:6px;">Local Official Memorandum Builder</h3>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:14px;">Everything stays in browser memory—nothing is uploaded to any server.</p>
+        <div class="field">
+          <label>Date (DD MMM YYYY)</label>
+          <input id="mDate" value="04 Dec 2026" oninput="updateMemo()" />
+        </div>
+        <div class="field">
+          <label>MEMORANDUM FOR</label>
+          <input id="mFor" value="AFROTC DET 172/CC" oninput="updateMemo()" />
+        </div>
+        <div class="field">
+          <label>FROM</label>
+          <input id="mFrom" value="AFROTC DET 172/PAO" oninput="updateMemo()" />
+        </div>
+        <div class="field">
+          <label>SUBJECT</label>
+          <input id="mSubj" value="Spring LLAB Public Affairs Coverage Plan" oninput="updateMemo()" />
+        </div>
+        <div class="field">
+          <label>Paragraph 1 (Purpose / BLUF)</label>
+          <textarea id="mBody" rows="4" oninput="updateMemo()">1. This memorandum outlines the Detachment 172 Public Affairs coverage schedule for Leadership Laboratory operations during the upcoming semester.</textarea>
+        </div>
+        <div class="field">
+          <label>Signature Block</label>
+          <input id="mSig" value="JANE A. DOE, C/Capt, AFROTC&#10;Public Affairs Officer" oninput="updateMemo()" />
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button class="btn-primary" onclick="copyMemo()">Copy Formatted Text</button>
+          <button class="btn-secondary" onclick="downloadMemo()">Download .TXT Locally</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">Live Document Preview</h3>
+        <div class="memo-preview" id="memoPreview"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detailModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="meta" id="modalCategory"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalSummary"></p>
+    <p id="modalTip" style="color:var(--gold);font-size:0.88rem;"></p>
+    <button class="btn-primary" onclick="document.getElementById('detailModal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<script>
+  const catalogItems = [
+    {
+      title: "Airman's Creed & Core Values",
+      category: "Warrior Knowledge",
+      thumb: "CORE VALUES",
+      summary: "Foundational commitment to Integrity First, Service Before Self, and Excellence In All We Do—guiding cadet conduct in LLAB, PT, and academic classrooms.",
+      tip: "LLAB Tip: Know how each core value translates into daily accountability as an AS100/AS250."
+    },
+    {
+      title: "U.S. Space Force Guardian Ideals",
+      category: "Warrior Knowledge",
+      thumb: "USSF GUARDIAN",
+      summary: "Focuses on Character, Connection, Commitment, and Courage—preparing future Guardians for orbital operations, space domain awareness, and joint deterrence.",
+      tip: "Cadet Note: Contrast USSF Guardian values directly with USAF Core Values during knowledge checks."
+    },
+    {
+      title: "OCP Flag & Insignia Placement",
+      category: "Ranks & MAJCOMs",
+      thumb: "UNIFORM STANDARDS",
+      summary: "Quick reference for reverse-field U.S. flag orientation on the right sleeve, AFROTC rank placement on the chest tab, and proper grooming standards per DAFI 36-2903.",
+      tip: "Inspection Check: Stars always face forward toward the wearer's front."
+    },
+    {
+      title: "Major Commands (MAJCOMs) & Field Commands",
+      category: "Ranks & MAJCOMs",
+      thumb: "MAJCOMS & DELTAS",
+      summary: "Overview of Air Education and Training Command (AETC), Air Combat Command (ACC), Air Force Global Strike Command (AFGSC), and USSF Space Operations Command (SpOC).",
+      tip: "Remember: AFROTC falls under Jeanne M. Holm Center within AETC."
+    },
+    {
+      title: "The Tongue and Quill (AFH 33-337)",
+      category: "AF Writing",
+      thumb: "AFH 33-337",
+      summary: "Standardized formatting rules for Official Memorandums, Talking Papers, and Staff Packages—emphasizing 1-inch margins, clear BLUF openings, and active voice.",
+      tip: "Use the Tongue & Quill tab above to generate a clean draft right in your browser."
+    },
+    {
+      title: "Det 172 Blazer Corps Spotlight",
+      category: "Det 172 Media",
+      thumb: "@DET172BLAZERCORPS",
+      summary: "Cadet-led video recaps, Leadership Laboratory highlights, and recruitment features produced by Detachment 172 Public Affairs at Valdosta State University.",
+      tip: "Follow @det172blazercorps on YouTube, Instagram, and Facebook for weekly wing updates."
+    }
+  ];
+
+  const questions = [
+    {
+      q: "Which Major Command oversees Air Force ROTC and officer accession training?",
+      options: ["Air Combat Command (ACC)", "Air Education and Training Command (AETC)", "Air Mobility Command (AMC)", "Air Force Materiel Command (AFMC)"],
+      answer: 1
+    },
+    {
+      q: "On the OCP uniform, which direction do the stars on the right-sleeve U.S. flag face?",
+      options: ["Toward the back", "Forward toward the front", "Downward", "Stars are centered"],
+      answer: 1
+    },
+    {
+      q: "Which publication serves as the primary Air Force guide for official memorandums and talking papers?",
+      options: ["DAFI 36-2903", "AFH 33-337 (The Tongue and Quill)", "AFMAN 36-2203", "AFI 1-1"],
+      answer: 1
+    },
+    {
+      q: "What are the four core values of the United States Space Force?",
+      options: [
+        "Integrity, Service, Excellence, Honor",
+        "Character, Connection, Commitment, Courage",
+        "Honor, Courage, Commitment, Vigilance",
+        "Speed, Precision, Lethality, Teamwork"
+      ],
+      answer: 1
+    }
+  ];
+
+  let activeFilter = "All";
+  let state = JSON.parse(localStorage.getItem("det172_preview_state") || '{"callsign":"C/Blazer","xp":0,"sorties":0}');
+  let timer = null;
+  let timeLeft = 60;
+  let qIndex = 0;
+  let currentScore = 0;
+
+  function saveProfile() {
+    state.callsign = document.getElementById("callsignInput").value || "C/Blazer";
+    localStorage.setItem("det172_preview_state", JSON.stringify(state));
+    renderBadges();
+  }
+
+  function renderBadges() {
+    document.getElementById("callsignInput").value = state.callsign;
+    document.getElementById("xpDisplay").textContent = `${state.xp} XP`;
+    const badges = [
+      { label: "AS100 Wingman (10+ XP)", unlocked: state.xp >= 10 },
+      { label: "Blitz Sprinter (1+ Sortie)", unlocked: state.sorties >= 1 },
+      { label: "Staff Writer (Memo Ready)", unlocked: true }
+    ];
+    document.getElementById("badgeStrip").innerHTML = badges
+      .map(b => `<span class="badge ${b.unlocked ? 'unlocked' : ''}">${b.unlocked ? '★ ' : '○ '}${b.label}</span>`)
+      .join("");
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (btn) btn.classList.add("active");
+  }
+
+  function setFilter(cat, el) {
+    activeFilter = cat;
+    document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+    renderCatalog();
+  }
+
+  function renderCatalog() {
+    const query = document.getElementById("catalogSearch").value.toLowerCase();
+    const filtered = catalogItems.filter(item => {
+      const matchCat = activeFilter === "All" || item.category === activeFilter;
+      const matchText = item.title.toLowerCase().includes(query) || item.summary.toLowerCase().includes(query);
+      return matchCat && matchText;
+    });
+
+    const container = document.getElementById("catalogContainer");
+    if (!filtered.length) {
+      container.innerHTML = `<p style="color:var(--muted);">No matching modules found.</p>`;
+      return;
+    }
+
+    container.innerHTML = `<div class="row-title">Featured Modules (${filtered.length})</div><div class="card-grid">` +
+      filtered.map((item, idx) => `
+        <div class="media-card" onclick="openModal(${catalogItems.indexOf(item)})">
+          <div class="card-thumb">
+            <span class="card-tag">${item.category}</span>
+            ${item.thumb}
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>${item.title}</h4>
+              <p>${item.summary}</p>
+            </div>
+          </div>
+        </div>
+      `).join("") + `</div>`;
+  }
+
+  function openModal(idx) {
+    const item = catalogItems[idx];
+    document.getElementById("modalCategory").textContent = item.category;
+    document.getElementById("modalTitle").textContent = item.title;
+    document.getElementById("modalSummary").textContent = item.summary;
+    document.getElementById("modalTip").textContent = item.tip;
+    document.getElementById("detailModal").classList.add("open");
+  }
+
+  function closeModal(e) {
+    if (e.target.id === "detailModal") {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+  }
+
+  function startSortie() {
+    clearInterval(timer);
+    timeLeft = 60;
+    qIndex = 0;
+    currentScore = 0;
+    document.getElementById("scoreDisplay").textContent = currentScore;
+    document.getElementById("timerDisplay").textContent = `${timeLeft}s`;
+    timer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("timerDisplay").textContent = `${timeLeft}s`;
+      if (timeLeft <= 0) finishSortie();
+    }, 1000);
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    if (qIndex >= questions.length) {
+      finishSortie();
+      return;
+    }
+    const q = questions[qIndex];
+    document.getElementById("quizArea").innerHTML = `
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:6px;">Question ${qIndex + 1} of ${questions.length}</p>
+      <h3 style="margin-bottom:12px;">${q.q}</h3>
+      ${q.options.map((opt, i) => `<button class="option-btn" onclick="answerQuestion(${i}, this)">${opt}</button>`).join("")}
+    `;
+  }
+
+  function answerQuestion(choice, btn) {
+    const q = questions[qIndex];
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach(b => b.disabled = true);
+    if (choice === q.answer) {
+      btn.classList.add("correct");
+      currentScore += 10;
+      state.xp += 10;
+    } else {
+      btn.classList.add("wrong");
+      buttons[q.answer].classList.add("correct");
+    }
+    document.getElementById("scoreDisplay").textContent = currentScore;
+    saveProfile();
+    setTimeout(() => {
+      qIndex++;
+      renderQuestion();
+    }, 750);
+  }
+
+  function finishSortie() {
+    clearInterval(timer);
+    state.sorties += 1;
+    saveProfile();
+    document.getElementById("quizArea").innerHTML = `
+      <h3>Sortie Complete, ${state.callsign}!</h3>
+      <p style="margin:8px 0 14px;color:var(--muted);">You scored <strong>${currentScore}</strong> points with ${timeLeft}s remaining.</p>
+      <button class="btn-primary" onclick="startSortie()">Fly Another Sortie</button>
+    `;
+  }
+
+  function updateMemo() {
+    const date = document.getElementById("mDate").value;
+    const mFor = document.getElementById("mFor").value;
+    const mFrom = document.getElementById("mFrom").value;
+    const subj = document.getElementById("mSubj").value;
+    const body = document.getElementById("mBody").value;
+    const sig = document.getElementById("mSig").value;
+
+    const formatted =
+`DEPARTMENT OF THE AIR FORCE
+AIR FORCE RESERVE OFFICER TRAINING CORPS DETACHMENT 172
+VALDOSTA STATE UNIVERSITY, GEORGIA
+
+                                                                ${date}
+
+MEMORANDUM FOR ${mFor}
+
+FROM: ${mFrom}
+
+SUBJECT: ${subj}
+
+${body}
+
+
+                                                                ${sig.replace(/\n/g, "\n                                                                ")}`;
+    document.getElementById("memoPreview").textContent = formatted;
+  }
+
+  function copyMemo() {
+    navigator.clipboard.writeText(document.getElementById("memoPreview").textContent);
+    alert("Formatted memorandum copied to clipboard!");
+  }
+
+  function downloadMemo() {
+    const text = document.getElementById("memoPreview").textContent;
+    const blob = new Blob([text], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Det172_Memorandum.txt";
+    a.click();
+  }
+
+  renderBadges();
+  renderCatalog();
+  updateMemo();
+</script>
+</body>
+</html>
