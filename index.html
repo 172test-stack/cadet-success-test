@@ -198,6 +198,9 @@
                 <button onclick="switchTab('form172')" data-tab="form172" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-zinc-800/80 hover:text-white">
                     <i class="fa-solid fa-file-signature text-amber-400"></i> Form 172
                 </button>
+                <button onclick="switchTab('handbook')" data-tab="handbook" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-zinc-800/80 hover:text-white">
+                    <i class="fa-solid fa-book-journal-whills text-red-400"></i> Cadet Handbook
+                </button>
                 <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-zinc-800/80 hover:text-white">
                     <i class="fa-solid fa-bolt text-amber-400"></i> Challenge Arena
                 </button>
@@ -988,6 +991,383 @@ RECOMMENDATION: Approve flight pairings.</pre>
         </section>
 
         <!-- ========================================== -->
+        <!-- TAB: DET 172 CADET HANDBOOK                -->
+        <!-- ========================================== -->
+        <section id="tab-handbook" class="tab-section hidden space-y-6">
+            <div class="glass-panel rounded-2xl p-6 border border-red-600/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-red-600/20 text-red-400 border border-red-600/30">Official Detachment Guide</span>
+                    <h2 class="text-2xl font-extrabold text-white mt-1.5">AFROTC Detachment 172 Cadet Handbook</h2>
+                    <p class="text-xs text-slate-400 mt-1">Barrow Hall • 1500 N. Patterson St., Valdosta, GA 31602 • Phone: <span class="text-white font-semibold">229-333-5954</span></p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="switchHandbookSubtab('overview')" data-hsub="overview" class="hsub-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white">Overview & High Flight</button>
+                    <button onclick="switchHandbookSubtab('schedule')" data-hsub="schedule" class="hsub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800">Schedule & Packing</button>
+                    <button onclick="switchHandbookSubtab('milestones')" data-hsub="milestones" class="hsub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800">AS100–400 & FT</button>
+                    <button onclick="switchHandbookSubtab('standards')" data-hsub="standards" class="hsub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800">Dress, Grooming & Tattoos</button>
+                    <button onclick="switchHandbookSubtab('customs')" data-hsub="customs" class="hsub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800">Customs & Email</button>
+                    <button onclick="switchHandbookSubtab('pfa')" data-hsub="pfa" class="hsub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800">PFRA Scoring</button>
+                    <button onclick="switchHandbookSubtab('careers')" data-hsub="careers" class="hsub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800">Career Fields</button>
+                </div>
+            </div>
+
+            <!-- HSUB 1: OVERVIEW, HIGH FLIGHT & SPACE FORCE CORE VALUES -->
+            <div id="hsub-overview" class="hsub-panel space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- High Flight Poem -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-3 border border-amber-500/30">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-feather-pointed text-amber-400 mr-2"></i>High Flight</h3>
+                            <span class="text-[11px] text-slate-400">By John Gillespie Magee Jr.</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800 text-xs sm:text-sm text-slate-200 leading-relaxed italic space-y-2">
+                            <p>Oh! I have slipped the surly bonds of Earth<br>
+                            And danced the skies on laughter-silvered wings;<br>
+                            Sunward I've climbed, and joined the tumbling mirth<br>
+                            Of sun-split clouds,—and done a hundred things<br>
+                            You have not dreamed of—wheeled and soared and swung<br>
+                            High in the sunlit silence. Hov'ring there,<br>
+                            I've chased the shouting wind along, and flung<br>
+                            My eager craft through footless halls of air ....</p>
+                            <p>Up, up the long, delirious, burning blue<br>
+                            I've topped the wind-swept heights with easy grace<br>
+                            Where never lark nor ever eagle flew—<br>
+                            And, while with silent lifting mind I've trod<br>
+                            The high untrespassed sanctity of space,<br>
+                            Put out my hand, and touched the face of God.</p>
+                        </div>
+                    </div>
+
+                    <!-- Space Force Core Values & Wing Structure -->
+                    <div class="space-y-4">
+                        <div class="glass-panel rounded-2xl p-6 border border-indigo-500/30 space-y-3">
+                            <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-satellite text-indigo-400 mr-2"></i>U.S. Space Force Core Values & Mission</h3>
+                            <div class="p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800 text-xs">
+                                <span class="font-bold text-indigo-400 uppercase block">Space Force Core Values</span>
+                                <p class="text-white font-extrabold text-sm mt-1">Character • Connection • Courage • Commitment</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800 text-xs">
+                                <span class="font-bold text-indigo-400 uppercase block">USSF Mission Statement</span>
+                                <p class="text-white font-semibold mt-1">"Secure our Nation’s interests in, from, and to space."</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-6 space-y-3 text-xs text-slate-300">
+                            <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-building-shield text-red-400 mr-2"></i>Det 172 Wing Structure (GMC vs. POC)</h3>
+                            <p><strong class="text-white">General Military Course (GMC):</strong> Freshmen (<span class="text-red-300 font-bold">C/4C</span>) and Sophomores (<span class="text-red-300 font-bold">C/3C</span>). GMC cadets are considered Airmen/Guardians preparing to compete for Field Training.</p>
+                            <p><strong class="text-white">Professional Officer Course (POC):</strong> Juniors and Seniors who have completed Field Training. POC cadets are cadet officers who plan and run weekly LLAB, PT, and Wing operations under Cadre guidance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key AFROTC Locations at VSU -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-location-dot text-red-400 mr-2"></i>Key Det 172 Locations at Valdosta State University</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <h4 class="font-extrabold text-white text-sm">Barrow Hall</h4>
+                            <p class="text-slate-300 mt-1.5 leading-relaxed">Located on VSU North Campus. Houses Cadre offices, the detachment conference room, cadet computer lab, and a VR flight simulator room.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <h4 class="font-extrabold text-white text-sm">Cadet Warehouse</h4>
+                            <p class="text-slate-300 mt-1.5 leading-relaxed">Dedicated cadet space featuring a lounge area, fitness center, meeting rooms, snack bar, and games to relax or prep for weekly events.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <h4 class="font-extrabold text-white text-sm">Pound Hall</h4>
+                            <p class="text-slate-300 mt-1.5 leading-relaxed">Located next to the Det 172 campus. Primary venue for Leadership Laboratory (LLAB) and Aerospace Studies (AS) classes. Wear UOD all day on LLAB days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HSUB 2: WEEKLY SCHEDULE & FIRST WEEK PACKING LIST -->
+            <div id="hsub-schedule" class="hsub-panel hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-clock text-amber-400 mr-2"></i>Cadet Weekly PMT Schedule</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="text-[10px] font-bold uppercase text-red-400">Mon – Wed • 0605–0705</span>
+                            <h4 class="text-sm font-extrabold text-white mt-1">Physical Training (PT)</h4>
+                            <p class="text-slate-300 mt-1">Primary locations: Barrow Hall Field, VMS Track, and Reames Field.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="text-[10px] font-bold uppercase text-amber-400">Thursdays • 1530–1730</span>
+                            <h4 class="text-sm font-extrabold text-white mt-1">Leadership Laboratory (LLAB)</h4>
+                            <p class="text-slate-300 mt-1">Held at Pound Hall Auditorium and Barrow Hall Field per weekly OPORD. UOD worn all day.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="text-[10px] font-bold uppercase text-emerald-400">Varies by AS Level</span>
+                            <h4 class="text-sm font-extrabold text-white mt-1">Aerospace Studies (AS) Class</h4>
+                            <p class="text-slate-300 mt-1">Taught by Det 172 Cadre in Pound Hall. Refer to Blazeview for exact class times.</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-red-950/30 border border-red-600/30 text-xs text-red-200">
+                        <strong>Mandatory Attendance Policy:</strong> Contact your Flight Commander if you cannot attend a PMT event. Absences must be submitted in official <strong>Memorandum format</strong> to your Flight Commander.
+                    </div>
+                </div>
+
+                <!-- First Week Packing List -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-panel rounded-2xl p-6 space-y-3 text-xs">
+                        <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-person-running text-red-400 mr-2"></i>First Week Packing List: PT (Before Issue)</h3>
+                        <ul class="space-y-2 text-slate-300 list-disc pl-4">
+                            <li>Light gray t-shirt – <strong>No logo</strong> (2)</li>
+                            <li>Black athletic shorts – Small logo allowed, no shorter than mid-thigh (2 pair)</li>
+                            <li>Athletic undergarments (white, black, or navy only)</li>
+                            <li>Athletic training shoes (running/walking/cross training)</li>
+                            <li>White or black athletic socks (<strong>no logo</strong>)</li>
+                            <li>Filled water bottle &amp; white hand towel (approx. 24" x 14")</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-3 text-xs">
+                        <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-shirt text-amber-400 mr-2"></i>First Week Packing List: Class &amp; LLAB</h3>
+                        <ul class="space-y-2 text-slate-300 list-disc pl-4">
+                            <li>Khakis (no cargo pockets) or tan dress slacks</li>
+                            <li>Conservative brown or black belt</li>
+                            <li>White polo or red Det polo shirt (tucked in)</li>
+                            <li>Business casual shoes (<strong>athletic shoes not permitted</strong>)</li>
+                            <li>Backpack: Solid black allowed with any uniform (required for Blues); OCP, solid Tan, or Coyote Brown allowed with OCPs (logo &lt; 2" square)</li>
+                            <li>Pens/pencils, notebook, and pocket-sized notebook for LLAB</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HSUB 3: AFROTC TIMELINE, MILESTONES & FIELD TRAINING -->
+            <div id="hsub-milestones" class="hsub-panel hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="glass-panel rounded-2xl p-5 space-y-2 border-t-4 border-red-500">
+                        <span class="text-[10px] font-bold uppercase text-red-400">AS100 • Basic Cadet (BC)</span>
+                        <h4 class="text-base font-extrabold text-white">Freshman Year</h4>
+                        <p class="text-slate-400">Focus: Followership, drill, bearing, customs &amp; courtesies.</p>
+                        <ul class="space-y-1 text-slate-300 pt-2 border-t border-zinc-800">
+                            <li>• AFOQT 1st &amp; 2nd Attempts</li>
+                            <li>• Fall PFRA (meet component mins)</li>
+                            <li>• Spring PFRA (75%+ &amp; mins)</li>
+                            <li>• Begin DoDMERB medical physical</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5 space-y-2 border-t-4 border-amber-500">
+                        <span class="text-[10px] font-bold uppercase text-amber-400">AS200 • Basic Cadet Leader (BCL)</span>
+                        <h4 class="text-base font-extrabold text-white">Sophomore Year</h4>
+                        <p class="text-slate-400">Focus: Mentorship, critical thinking, FT preparation.</p>
+                        <ul class="space-y-1 text-slate-300 pt-2 border-t border-zinc-800">
+                            <li>• Finalize Major/EA Path</li>
+                            <li>• Compete for PSP Enrollment Allocation (2.0+ GPA, PFRA/WHtR)</li>
+                            <li>• Contract &amp; enlist into ORS</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5 space-y-2 border-t-4 border-emerald-500">
+                        <span class="text-[10px] font-bold uppercase text-emerald-400">AS300 • Intermediate Cadet Leader</span>
+                        <h4 class="text-base font-extrabold text-white">Junior Year (POC)</h4>
+                        <p class="text-slate-400">Focus: Team leadership, decision-making, training GMC.</p>
+                        <ul class="space-y-1 text-slate-300 pt-2 border-t border-zinc-800">
+                            <li>• Cadet Wing Leadership Role</li>
+                            <li>• AFSC / SFSC Interest Survey</li>
+                            <li>• Rated/Medical/SpecOps Boards</li>
+                            <li>• Security Clearance &amp; Flight Physical</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5 space-y-2 border-t-4 border-indigo-500">
+                        <span class="text-[10px] font-bold uppercase text-indigo-400">AS400 • Senior Cadet Leader</span>
+                        <h4 class="text-base font-bold text-white">Senior Year (POC)</h4>
+                        <p class="text-slate-400">Focus: Organizational leadership &amp; ethical reasoning.</p>
+                        <ul class="space-y-1 text-slate-300 pt-2 border-t border-zinc-800">
+                            <li>• Senior Wing Command Roles</li>
+                            <li>• AFSC/SFSC Selection Notice</li>
+                            <li>• Base Assignment Notification</li>
+                            <li>• Commissioning into USAF/USSF</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-3 text-xs text-slate-300 border border-amber-500/30">
+                    <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-campground text-amber-400 mr-2"></i>Enrollment Allocations (EA) &amp; Field Training (Maxwell AFB, AL)</h3>
+                    <p><strong class="text-white">Order of Merit (OM):</strong> Sophomores compete nationwide for an Enrollment Allocation based on Commander's Ranking, GPA, PFRA score, and AFOQT score.</p>
+                    <p><strong class="text-white">Field Training (FT):</strong> Mandatory 19-day (2–3 week) training course at <strong>Maxwell AFB, Montgomery, Alabama</strong> during the summer between AS200 and AS300 years. Graduating FT marks the transition from GMC to POC.</p>
+                </div>
+            </div>
+
+            <!-- HSUB 4: DRESS, GROOMING, JEWELRY, COSMETICS & TATTOOS -->
+            <div id="hsub-standards" class="hsub-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-scissors text-red-400 mr-2"></i>Men's &amp; Women's Hair Standards</h3>
+                    <div class="p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800 text-slate-300 space-y-1.5">
+                        <span class="font-bold text-red-400 uppercase block">Men's Hair</span>
+                        <p>• Tapered appearance on sides/back; max <strong>2½ inches bulk</strong> and ¼ inch at natural termination point.</p>
+                        <p>• Will not protrude under front band of headgear. One straight-line part allowed (max 4" length, ¼" width).</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800 text-slate-300 space-y-1.5">
+                        <span class="font-bold text-amber-400 uppercase block">Women's Hair</span>
+                        <p>• Max <strong>4 inches bulk</strong> from scalp; secured bun max 6" radius (12" width, 6" bulk).</p>
+                        <p>• Single ponytail or 1–2 braids down back must not extend below horizontal line at bottom of shoulder blades (except in PTG).</p>
+                        <p>• Bangs may touch eyebrows but cannot touch or cover eyes.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-gem text-amber-400 mr-2"></i>Jewelry, Cosmetics &amp; Eyewear</h3>
+                    <ul class="space-y-2 text-slate-300 p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800">
+                        <li>• <strong>Bracelets &amp; Watches:</strong> Max 1 conservative bracelet (≤ ½" wide; black, gold, or silver) and 1 conservative watch.</li>
+                        <li>• <strong>Rings &amp; Necklaces:</strong> Max 3 rings total across both hands. Necklaces must be concealed under shirt/collar.</li>
+                        <li>• <strong>Earrings:</strong> Prohibited for males in uniform or inside Detachment building. Females: 1 small round/square stud (≤ 6mm) per lower earlobe.</li>
+                        <li>• <strong>Eyewear:</strong> Sunglasses (including darkened photosensitive lenses) are <strong>not authorized in formation</strong> without medical waiver.</li>
+                        <li>• <strong>Cosmetics:</strong> Prohibited for males. Females: conservative lipstick; eyeliner cannot extend past eye corners (no winged liner); no cosmetics in field conditions.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-3 md:col-span-2">
+                    <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-ban text-red-400 mr-2"></i>DAF Tattoo &amp; Body Marking Policy</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-slate-300">
+                        <div class="p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="font-bold text-red-400 block mb-1">Prohibited Locations &amp; Content</span>
+                            Never permitted on head, face, tongue, lips, eyes, or scalp. Obscene, extremist, gang, or discriminatory tattoos are prohibited in and out of uniform.
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="font-bold text-amber-400 block mb-1">Neck &amp; Hand Limits</span>
+                            One neck tattoo authorized behind vertical ear-opening line (max <strong>1 inch</strong> in any direction). One hand tattoo (max <strong>1 inch</strong>) plus a single ring band tattoo (max <strong>3/8 inch</strong> wide) per hand.
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="font-bold text-emerald-400 block mb-1">Visibility Rules</span>
+                            Authorized arm, leg, hand, neck, and ring tattoos may be exposed in uniform. Chest and back tattoos must not be visible through any uniform or open-collar shirt.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HSUB 5: CUSTOMS, COURTESIES & EMAIL ETIQUETTE -->
+            <div id="hsub-customs" class="hsub-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-handshake text-amber-400 mr-2"></i>Greeting Times &amp; Saluting Rules</h3>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-3 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="text-amber-400 font-bold block">0000 – 1159</span>
+                            <span class="text-white font-extrabold">"Good Morning"</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="text-amber-400 font-bold block">1200 – 1659</span>
+                            <span class="text-white font-extrabold">"Good Afternoon"</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950/85 border border-zinc-800">
+                            <span class="text-amber-400 font-bold block">1700 – 2359</span>
+                            <span class="text-white font-extrabold">"Good Evening"</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-navy-950/85 border border-zinc-800 text-slate-300 space-y-2">
+                        <p><strong class="text-white">Verbal Addressing:</strong> Address Officers by rank, rank + last name (preferred, e.g., <em>"Good Morning Lieutenant Colonel Brommer"</em>), or Sir/Ma'am. Address NCOs by rank or rank + last name.</p>
+                        <p><strong class="text-emerald-400">When to Salute:</strong> Outdoors in uniform (excluding PTGs) to all U.S. military officers, POTUS, POC cadets, the U.S. Flag being raised/lowered/carried, and during the National Anthem. Indoors only when reporting to a senior officer or receiving an award.</p>
+                        <p><strong class="text-red-400">When NOT to Salute:</strong> Enlisted personnel (render verbal greeting), when carrying items in both hands (render verbal greeting), or while in a crosswalk.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-envelope-open-text text-red-400 mr-2"></i>Det 172 Email Etiquette &amp; Signature</h3>
+                        <button onclick="copyWritingTemplate('email')" class="text-[11px] font-bold text-slate-400 hover:text-white"><i class="fa-regular fa-copy mr-1"></i>Copy Example</button>
+                    </div>
+                    <p class="text-slate-400">Check VSU/AFROTC email at least <strong>twice daily</strong>. Use Times New Roman or Calibri; no fancy fonts, colors, or sarcasm.</p>
+                    <pre id="tpl-email" class="p-4 rounded-xl bg-navy-950 border border-zinc-800 text-[11px] font-mono text-slate-200 leading-relaxed whitespace-pre-wrap">Good Afternoon Captain Boe,
+
+Yes, ma’am, I am available to meet with you tomorrow at 1400.
+
+Very Respectfully,
+
+//SIGNED//
+FIRST M. LAST, C/3C, AFROTC
+Alpha Flight
+Valdosta State University, Detachment 172
+Phone: 555-555-1234
+Email: myEmail@valdosta.edu</pre>
+                </div>
+            </div>
+
+            <!-- HSUB 6: PFRA SCORING CHARTS (< 25 YEARS) -->
+            <div id="hsub-pfa" class="hsub-panel hidden space-y-6 text-xs">
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-heart-pulse text-red-400 mr-2"></i>Physical Fitness Readiness Assessment (PFRA) Standards</h3>
+                        <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded bg-red-600/20 text-red-300 border border-red-600/30">DAFMAN 36-2905</span>
+                    </div>
+                    <p class="text-slate-300">The 100-point PFRA consists of four components: <strong>2-Mile Run</strong> or 20m HAMR (<strong>50 pts</strong>), <strong>Waist-to-Height Ratio (WHtR)</strong> (<strong>20 pts</strong>, ≤ 0.49 = max), <strong>2-Minute Hand-Release Push-ups</strong> or 1-min push-ups (<strong>15 pts</strong>), and <strong>Core Endurance</strong> (<strong>15 pts</strong> — 1-min sit-ups, 2-min cross-leg reverse crunches, or forearm plank).</p>
+                    <p class="text-slate-400">Composite Categories: <span class="text-emerald-400 font-bold">Excellent ≥ 90.0</span> • <span class="text-amber-400 font-bold">Satisfactory 75.0–89.9</span> • <span class="text-red-400 font-bold">Unsatisfactory &lt; 75.0</span>. Failing any single physical component minimum results in an overall failure.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Males < 25 -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-3">
+                        <h4 class="text-base font-extrabold text-white">Males &lt; 25 Years PFRA Benchmarks</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-zinc-800 text-slate-400">
+                                        <th class="py-2">Component (Weight)</th>
+                                        <th class="py-2">Max Points</th>
+                                        <th class="py-2">Minimum Passing</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-zinc-800/70 text-slate-200">
+                                    <tr><td class="py-2.5 font-bold">2-Mile Run (50 pts)</td><td>≤ 13:25 (50.0 pts)</td><td class="text-red-400 font-bold">19:45 (35.0 pts)</td></tr>
+                                    <tr><td class="py-2.5 font-bold">Hand-Release Push-ups • 2 min (15 pts)</td><td>≥ 52 reps (15.0 pts)</td><td class="text-red-400 font-bold">27 reps</td></tr>
+                                    <tr><td class="py-2.5 font-bold">Sit-ups • 1 min (15 pts)</td><td>≥ 58 reps (15.0 pts)</td><td class="text-red-400 font-bold">33 reps</td></tr>
+                                    <tr><td class="py-2.5 font-bold">Waist-to-Height Ratio (20 pts)</td><td>≤ 0.49 (20.0 pts)</td><td class="text-slate-400">Waist ÷ Height</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Females < 25 -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-3">
+                        <h4 class="text-base font-extrabold text-white">Females &lt; 25 Years PFRA Benchmarks</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-zinc-800 text-slate-400">
+                                        <th class="py-2">Component (Weight)</th>
+                                        <th class="py-2">Max Points</th>
+                                        <th class="py-2">Minimum Passing</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-zinc-800/70 text-slate-200">
+                                    <tr><td class="py-2.5 font-bold">2-Mile Run (50 pts)</td><td>≤ 15:30 (50.0 pts)</td><td class="text-red-400 font-bold">25:23 (35.0 pts)</td></tr>
+                                    <tr><td class="py-2.5 font-bold">Hand-Release Push-ups • 2 min (15 pts)</td><td>≥ 42 reps (15.0 pts)</td><td class="text-red-400 font-bold">17 reps</td></tr>
+                                    <tr><td class="py-2.5 font-bold">Sit-ups • 1 min (15 pts)</td><td>≥ 54 reps (15.0 pts)</td><td class="text-red-400 font-bold">29 reps</td></tr>
+                                    <tr><td class="py-2.5 font-bold">Waist-to-Height Ratio (20 pts)</td><td>≤ 0.49 (20.0 pts)</td><td class="text-slate-400">Waist ÷ Height</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HSUB 7: CAREER FIELD PRIMER -->
+            <div id="hsub-careers" class="hsub-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                <div class="glass-panel rounded-2xl p-6 space-y-2">
+                    <h4 class="text-base font-extrabold text-amber-400"><i class="fa-solid fa-jet-fighter mr-2"></i>Rated Career Fields</h4>
+                    <p class="text-slate-300">Pilot • Air Battle Manager (ABM) • Combat Systems Officer (CSO) • Remotely Piloted Aircraft (RPA) Pilot</p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-2 border border-indigo-500/30">
+                    <h4 class="text-base font-extrabold text-indigo-400"><i class="fa-solid fa-satellite mr-2"></i>Space Force Career Fields</h4>
+                    <p class="text-slate-300">Space Operations • Intelligence • Cyberspace Effects Ops • Acquisition Manager • Mechanical, Electrical, Computer Systems, Human Factors, Astronautical &amp; Aeronautical Engineer</p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-2">
+                    <h4 class="text-base font-extrabold text-red-400"><i class="fa-solid fa-shield-halved mr-2"></i>Non-Rated Line Officer Career Fields</h4>
+                    <p class="text-slate-300 leading-relaxed">Acquisition Management • Aircraft Maintenance • Airfield Operations • Contracting • Security Forces • Nuclear/Missile Operations • Operations Research Analyst • Cost Analysis • Combat Rescue Officer (CRO) • Special Tactics Officer (STO) • Tactical Air Control Party (TACP) • Financial Management • Force Support • Intelligence • Physicist/Nuclear Engineer • Special Investigations (OSI) • Information Operations • Weather • Chemist • Cyberspace Operations • Munitions/Missile Maintenance • Logistics Readiness • Public Affairs • Civil Engineer • Developmental Engineer • Aerospace Physiologist • Band • JAG • Chaplain</p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-2">
+                    <h4 class="text-base font-extrabold text-emerald-400"><i class="fa-solid fa-staff-snake mr-2"></i>Medical Career Fields</h4>
+                    <p class="text-slate-300 leading-relaxed">Nurse • Physician • Physician Assistant • Public Health • Clinical Social Worker • Bioenvironmental Engineer • Hospital Administrator • Dentist • Optometrist • Dietitian • Biomedical Lab • Psychiatrist • Pharmacist • Surgeon</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
         <!-- TAB 3: CHALLENGE ARENA (TIMED QUIZ)        -->
         <!-- ========================================== -->
         <section id="tab-quiz" class="tab-section hidden space-y-6">
@@ -1329,6 +1709,8 @@ RECOMMENDATION: Approve flight pairings.</pre>
             { category: 'Space Force', question: 'Which Space Force Field Command is responsible for developing, acquiring, and fielding lethal and resilient space capabilities?', options: ['SpOC', 'SSC', 'STARCOM', 'AFMC'], correct: 1 },
             { category: 'Space Force', question: 'Which Space Force Field Command prepares combat-ready Guardians through education, training, and doctrine?', options: ['SpOC', 'SSC', 'STARCOM', 'AETC'], correct: 2 },
             { category: 'Space Force', question: 'What is the title of the official U.S. Space Force march/song?', options: ['Off We Go', 'Semper Supra', 'Anchors Aweigh', 'Above the Stars'], correct: 1 },
+            { category: 'Space Force', question: 'What are the four U.S. Space Force Core Values?', options: ['Integrity, Service, Excellence, Honor', 'Character, Connection, Courage, Commitment', 'Duty, Honor, Country, Valor', 'Always Above, Always Ready, Always First, Always True'], correct: 1 },
+            { category: 'Space Force', question: 'What is the official U.S. Space Force Mission Statement?', options: ['To fly, fight, and win in space', 'Secure our Nation\'s interests in, from, and to space.', 'We build space leaders.', 'Beyond the blue, into the stars.'], correct: 1 },
 
             // DAFI 36-2903 (20 Questions)
             { category: 'DAFI 36-2903', question: 'Which regulation governs Dress and Personal Appearance in the Department of the Air Force?', options: ['DAFMAN 36-2203', 'DAFI 36-2903', 'AFH 33-337', 'AFI 1-1'], correct: 1 },
@@ -1992,6 +2374,20 @@ RECOMMENDATION: Approve flight pairings.</pre>
                     btn.className = 'ksub-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 text-white whitespace-nowrap';
                 } else {
                     btn.className = 'ksub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800 whitespace-nowrap';
+                }
+            });
+        }
+
+        function switchHandbookSubtab(subName) {
+            document.querySelectorAll('.hsub-panel').forEach(p => p.classList.add('hidden'));
+            const activePanel = document.getElementById(`hsub-${subName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            document.querySelectorAll('.hsub-btn').forEach(btn => {
+                if (btn.dataset.hsub === subName) {
+                    btn.className = 'hsub-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white';
+                } else {
+                    btn.className = 'hsub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-zinc-800';
                 }
             });
         }
