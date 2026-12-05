@@ -1,705 +1,2428 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Det 172 Cadet Success — Upgraded Preview</title>
-<style>
-  :root {
-    --bg: #0d0e11;
-    --surface: #16181d;
-    --surface-2: #1f2229;
-    --red: #c8102e;
-    --red-hover: #e01838;
-    --text: #f2f4f8;
-    --muted: #9aa1b2;
-    --border: #2a2e38;
-    --gold: #f5b841;
-    --green: #2ecc71;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  header {
-    background: linear-gradient(180deg, #000000 0%, rgba(13,14,17,0.95) 100%);
-    border-bottom: 2px solid var(--red);
-    padding: 14px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-badge {
-    background: var(--red);
-    color: #fff;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-    font-size: 0.85rem;
-  }
-  .brand h1 { font-size: 1.15rem; font-weight: 700; }
-  nav { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tab-btn {
-    background: var(--surface-2);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: 0.15s;
-  }
-  .tab-btn.active, .tab-btn:hover {
-    background: var(--red);
-    color: #fff;
-    border-color: var(--red);
-  }
-  .cadet-pill {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-  }
-  .cadet-pill input {
-    background: transparent;
-    border: none;
-    color: #fff;
-    width: 110px;
-    font-weight: 600;
-    outline: none;
-  }
-  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
-  .section { display: none; }
-  .section.active { display: block; }
-
-  /* HERO BANNER */
-  .hero {
-    background: linear-gradient(120deg, #1b070b 0%, #16181d 60%, #101216 100%);
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--red);
-    border-radius: 10px;
-    padding: 24px;
-    margin-bottom: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .hero h2 { font-size: 1.5rem; margin-bottom: 6px; }
-  .hero p { color: var(--muted); max-width: 620px; font-size: 0.95rem; }
-  .badge-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .badge {
-    font-size: 0.78rem;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-  .badge.unlocked {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: rgba(245, 184, 65, 0.1);
-  }
-
-  /* STREAMING CATALOG (NESTFLIX STYLE) */
-  .catalog-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  .search-box {
-    flex: 1;
-    min-width: 220px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-  }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 8px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 0.85rem;
-  }
-  .filter-chip.active {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
-  }
-  .row-title {
-    font-size: 1.1rem;
-    margin: 22px 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
-  }
-  .media-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.18s ease, border-color 0.18s ease;
-    display: flex;
-    flex-direction: column;
-  }
-  .media-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--red);
-  }
-  .card-thumb {
-    height: 110px;
-    background: linear-gradient(135deg, #27090f, #1b1e26);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-    text-align: center;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    color: #fff;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-  }
-  .card-tag {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: var(--red);
-    font-size: 0.7rem;
-    padding: 2px 7px;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
-  .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .card-body h4 { font-size: 1rem; margin-bottom: 6px; }
-  .card-body p { font-size: 0.85rem; color: var(--muted); }
-
-  /* MODAL */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.78);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 100;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border: 1px solid var(--red);
-    border-radius: 10px;
-    max-width: 560px;
-    width: 100%;
-    padding: 24px;
-  }
-  .modal h3 { margin-bottom: 8px; font-size: 1.3rem; }
-  .modal .meta { color: var(--red); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; }
-  .modal p { color: var(--text); font-size: 0.95rem; margin-bottom: 16px; }
-
-  /* CHALLENGE ARENA */
-  .arena-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 24px;
-  }
-  .arena-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-  }
-  .stat-group { display: flex; gap: 16px; font-weight: 700; font-size: 0.95rem; }
-  .option-btn {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 12px 16px;
-    border-radius: 6px;
-    margin-top: 10px;
-    cursor: pointer;
-    font-size: 0.95rem;
-  }
-  .option-btn:hover { border-color: var(--red); }
-  .option-btn.correct { background: rgba(46, 204, 113, 0.18); border-color: var(--green); }
-  .option-btn.wrong { background: rgba(200, 16, 46, 0.25); border-color: var(--red); }
-
-  /* LOCAL MEMO FORMATTER (NEVERUPLOAD STYLE) */
-  .tool-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 820px) { .tool-grid { grid-template-columns: 1fr; } }
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-  }
-  .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
-  .field input, .field textarea {
-    width: 100%;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: #fff;
-    padding: 9px 12px;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 0.9rem;
-  }
-  .memo-preview {
-    background: #ffffff;
-    color: #111111;
-    font-family: "Times New Roman", Times, serif;
-    padding: 28px;
-    border-radius: 6px;
-    min-height: 360px;
-    white-space: pre-wrap;
-    font-size: 0.95rem;
-    line-height: 1.4;
-  }
-  .btn-primary {
-    background: var(--red);
-    color: #fff;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .btn-primary:hover { background: var(--red-hover); }
-  .btn-secondary {
-    background: var(--surface-2);
-    color: #fff;
-    border: 1px solid var(--border);
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Det 172 Cadet Success | Competition System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#09090b',
+                            900: '#111115',
+                            800: '#18181f',
+                            700: '#27272f',
+                        },
+                        tactical: {
+                            red: '#dc2626',
+                            blue: '#dc2626',
+                            gold: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #f8fafc;
+        }
+        /* Custom subtle scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111115;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272f;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+        .glass-panel {
+            background: rgba(24, 24, 31, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .timer-bar {
+            transition: width 1s linear;
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-zinc-950 via-neutral-900 to-black text-slate-100">
 
-<header>
-  <div class="brand">
-    <span class="brand-badge">DET 172</span>
-    <h1>Cadet Success Hub</h1>
-  </div>
-  <nav>
-    <button class="tab-btn active" onclick="switchTab('catalog', this)">Knowledge Catalog</button>
-    <button class="tab-btn" onclick="switchTab('arena', this)">Challenge Arena</button>
-    <button class="tab-btn" onclick="switchTab('memo', this)">Tongue &amp; Quill Tool</button>
-  </nav>
-  <div class="cadet-pill">
-    <span>Callsign:</span>
-    <input id="callsignInput" value="C/Blazer" onchange="saveProfile()" />
-    <span id="xpDisplay" style="color:var(--gold);font-weight:700;">0 XP</span>
-  </div>
-</header>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-<main>
-  <div class="hero">
-    <div>
-      <h2>Blazer Corps Local-First Training Portal</h2>
-      <p>Zero server uploads, zero cadet PII. Browse Warrior Knowledge like a streaming catalog, run timed Blitz Sorties for your flight, and format official AFROTC memos directly in your browser.</p>
-      <div class="badge-strip" id="badgeStrip"></div>
-    </div>
-    <div>
-      <button class="btn-primary" onclick="switchTab('arena', document.querySelectorAll('.tab-btn')[1])">Launch Blitz Sortie</button>
-    </div>
-  </div>
-
-  <!-- TAB 1: STREAMING-STYLE KNOWLEDGE CATALOG -->
-  <section id="catalog" class="section active">
-    <div class="catalog-controls">
-      <input class="search-box" id="catalogSearch" placeholder="Search ranks, creeds, MAJCOMs, writing rules, Det 172 media..." oninput="renderCatalog()" />
-      <button class="filter-chip active" onclick="setFilter('All', this)">All Channels</button>
-      <button class="filter-chip" onclick="setFilter('Warrior Knowledge', this)">Warrior Knowledge</button>
-      <button class="filter-chip" onclick="setFilter('Ranks & MAJCOMs', this)">Ranks &amp; MAJCOMs</button>
-      <button class="filter-chip" onclick="setFilter('AF Writing', this)">AF Writing</button>
-      <button class="filter-chip" onclick="setFilter('Det 172 Media', this)">@det172blazercorps</button>
-    </div>
-    <div id="catalogContainer"></div>
-  </section>
-
-  <!-- TAB 2: CHALLENGE ARENA -->
-  <section id="arena" class="section">
-    <div class="arena-box">
-      <div class="arena-top">
-        <div class="stat-group">
-          <span>Mode: <strong style="color:var(--red);">60s Blitz Sortie</strong></span>
-          <span>Timer: <strong id="timerDisplay">60s</strong></span>
-          <span>Score: <strong id="scoreDisplay">0</strong></span>
-        </div>
-        <button class="btn-primary" onclick="startSortie()">Start / Reset Sortie</button>
-      </div>
-      <div id="quizArea">
-        <p style="color:var(--muted);">Click <strong>Start / Reset Sortie</strong> to test your Det 172, Air Force, and Space Force knowledge against the clock.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: CLIENT-SIDE TONGUE & QUILL MEMO FORMATTER -->
-  <section id="memo" class="section">
-    <div class="tool-grid">
-      <div class="panel">
-        <h3 style="margin-bottom:6px;">Local Official Memorandum Builder</h3>
-        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:14px;">Everything stays in browser memory—nothing is uploaded to any server.</p>
-        <div class="field">
-          <label>Date (DD MMM YYYY)</label>
-          <input id="mDate" value="04 Dec 2026" oninput="updateMemo()" />
-        </div>
-        <div class="field">
-          <label>MEMORANDUM FOR</label>
-          <input id="mFor" value="AFROTC DET 172/CC" oninput="updateMemo()" />
-        </div>
-        <div class="field">
-          <label>FROM</label>
-          <input id="mFrom" value="AFROTC DET 172/PAO" oninput="updateMemo()" />
-        </div>
-        <div class="field">
-          <label>SUBJECT</label>
-          <input id="mSubj" value="Spring LLAB Public Affairs Coverage Plan" oninput="updateMemo()" />
-        </div>
-        <div class="field">
-          <label>Paragraph 1 (Purpose / BLUF)</label>
-          <textarea id="mBody" rows="4" oninput="updateMemo()">1. This memorandum outlines the Detachment 172 Public Affairs coverage schedule for Leadership Laboratory operations during the upcoming semester.</textarea>
-        </div>
-        <div class="field">
-          <label>Signature Block</label>
-          <input id="mSig" value="JANE A. DOE, C/Capt, AFROTC&#10;Public Affairs Officer" oninput="updateMemo()" />
-        </div>
-        <div style="display:flex;gap:10px;margin-top:12px;">
-          <button class="btn-primary" onclick="copyMemo()">Copy Formatted Text</button>
-          <button class="btn-secondary" onclick="downloadMemo()">Download .TXT Locally</button>
-        </div>
-      </div>
-      <div class="panel">
-        <h3 style="margin-bottom:10px;">Live Document Preview</h3>
-        <div class="memo-preview" id="memoPreview"></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- DETAIL MODAL -->
-<div class="modal-backdrop" id="detailModal" onclick="closeModal(event)">
-  <div class="modal">
-    <div class="meta" id="modalCategory"></div>
-    <h3 id="modalTitle"></h3>
-    <p id="modalSummary"></p>
-    <p id="modalTip" style="color:var(--gold);font-size:0.88rem;"></p>
-    <button class="btn-primary" onclick="document.getElementById('detailModal').classList.remove('open')">Close</button>
-  </div>
-</div>
-
-<script>
-  const catalogItems = [
-    {
-      title: "Airman's Creed & Core Values",
-      category: "Warrior Knowledge",
-      thumb: "CORE VALUES",
-      summary: "Foundational commitment to Integrity First, Service Before Self, and Excellence In All We Do—guiding cadet conduct in LLAB, PT, and academic classrooms.",
-      tip: "LLAB Tip: Know how each core value translates into daily accountability as an AS100/AS250."
-    },
-    {
-      title: "U.S. Space Force Guardian Ideals",
-      category: "Warrior Knowledge",
-      thumb: "USSF GUARDIAN",
-      summary: "Focuses on Character, Connection, Commitment, and Courage—preparing future Guardians for orbital operations, space domain awareness, and joint deterrence.",
-      tip: "Cadet Note: Contrast USSF Guardian values directly with USAF Core Values during knowledge checks."
-    },
-    {
-      title: "OCP Flag & Insignia Placement",
-      category: "Ranks & MAJCOMs",
-      thumb: "UNIFORM STANDARDS",
-      summary: "Quick reference for reverse-field U.S. flag orientation on the right sleeve, AFROTC rank placement on the chest tab, and proper grooming standards per DAFI 36-2903.",
-      tip: "Inspection Check: Stars always face forward toward the wearer's front."
-    },
-    {
-      title: "Major Commands (MAJCOMs) & Field Commands",
-      category: "Ranks & MAJCOMs",
-      thumb: "MAJCOMS & DELTAS",
-      summary: "Overview of Air Education and Training Command (AETC), Air Combat Command (ACC), Air Force Global Strike Command (AFGSC), and USSF Space Operations Command (SpOC).",
-      tip: "Remember: AFROTC falls under Jeanne M. Holm Center within AETC."
-    },
-    {
-      title: "The Tongue and Quill (AFH 33-337)",
-      category: "AF Writing",
-      thumb: "AFH 33-337",
-      summary: "Standardized formatting rules for Official Memorandums, Talking Papers, and Staff Packages—emphasizing 1-inch margins, clear BLUF openings, and active voice.",
-      tip: "Use the Tongue & Quill tab above to generate a clean draft right in your browser."
-    },
-    {
-      title: "Det 172 Blazer Corps Spotlight",
-      category: "Det 172 Media",
-      thumb: "@DET172BLAZERCORPS",
-      summary: "Cadet-led video recaps, Leadership Laboratory highlights, and recruitment features produced by Detachment 172 Public Affairs at Valdosta State University.",
-      tip: "Follow @det172blazercorps on YouTube, Instagram, and Facebook for weekly wing updates."
-    }
-  ];
-
-  const questions = [
-    {
-      q: "Which Major Command oversees Air Force ROTC and officer accession training?",
-      options: ["Air Combat Command (ACC)", "Air Education and Training Command (AETC)", "Air Mobility Command (AMC)", "Air Force Materiel Command (AFMC)"],
-      answer: 1
-    },
-    {
-      q: "On the OCP uniform, which direction do the stars on the right-sleeve U.S. flag face?",
-      options: ["Toward the back", "Forward toward the front", "Downward", "Stars are centered"],
-      answer: 1
-    },
-    {
-      q: "Which publication serves as the primary Air Force guide for official memorandums and talking papers?",
-      options: ["DAFI 36-2903", "AFH 33-337 (The Tongue and Quill)", "AFMAN 36-2203", "AFI 1-1"],
-      answer: 1
-    },
-    {
-      q: "What are the four core values of the United States Space Force?",
-      options: [
-        "Integrity, Service, Excellence, Honor",
-        "Character, Connection, Commitment, Courage",
-        "Honor, Courage, Commitment, Vigilance",
-        "Speed, Precision, Lethality, Teamwork"
-      ],
-      answer: 1
-    }
-  ];
-
-  let activeFilter = "All";
-  let state = JSON.parse(localStorage.getItem("det172_preview_state") || '{"callsign":"C/Blazer","xp":0,"sorties":0}');
-  let timer = null;
-  let timeLeft = 60;
-  let qIndex = 0;
-  let currentScore = 0;
-
-  function saveProfile() {
-    state.callsign = document.getElementById("callsignInput").value || "C/Blazer";
-    localStorage.setItem("det172_preview_state", JSON.stringify(state));
-    renderBadges();
-  }
-
-  function renderBadges() {
-    document.getElementById("callsignInput").value = state.callsign;
-    document.getElementById("xpDisplay").textContent = `${state.xp} XP`;
-    const badges = [
-      { label: "AS100 Wingman (10+ XP)", unlocked: state.xp >= 10 },
-      { label: "Blitz Sprinter (1+ Sortie)", unlocked: state.sorties >= 1 },
-      { label: "Staff Writer (Memo Ready)", unlocked: true }
-    ];
-    document.getElementById("badgeStrip").innerHTML = badges
-      .map(b => `<span class="badge ${b.unlocked ? 'unlocked' : ''}">${b.unlocked ? '★ ' : '○ '}${b.label}</span>`)
-      .join("");
-  }
-
-  function switchTab(id, btn) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
-    if (btn) btn.classList.add("active");
-  }
-
-  function setFilter(cat, el) {
-    activeFilter = cat;
-    document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
-    el.classList.add("active");
-    renderCatalog();
-  }
-
-  function renderCatalog() {
-    const query = document.getElementById("catalogSearch").value.toLowerCase();
-    const filtered = catalogItems.filter(item => {
-      const matchCat = activeFilter === "All" || item.category === activeFilter;
-      const matchText = item.title.toLowerCase().includes(query) || item.summary.toLowerCase().includes(query);
-      return matchCat && matchText;
-    });
-
-    const container = document.getElementById("catalogContainer");
-    if (!filtered.length) {
-      container.innerHTML = `<p style="color:var(--muted);">No matching modules found.</p>`;
-      return;
-    }
-
-    container.innerHTML = `<div class="row-title">Featured Modules (${filtered.length})</div><div class="card-grid">` +
-      filtered.map((item, idx) => `
-        <div class="media-card" onclick="openModal(${catalogItems.indexOf(item)})">
-          <div class="card-thumb">
-            <span class="card-tag">${item.category}</span>
-            ${item.thumb}
-          </div>
-          <div class="card-body">
-            <div>
-              <h4>${item.title}</h4>
-              <p>${item.summary}</p>
+    <!-- Identity / Role Switcher Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="glass-panel rounded-2xl max-w-md w-full p-6 shadow-2xl border border-red-500/30">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                        <i class="fa-solid fa-jet-fighter-up text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Det 172 Access Portal</h2>
+                        <p class="text-xs text-slate-400">No PII Required • Callsign & Flight Only</p>
+                    </div>
+                </div>
+                <button id="close-auth-btn" onclick="closeAuthModal()" class="text-slate-400 hover:text-white p-2 hidden">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-          </div>
+
+            <!-- Cadet Form -->
+            <form id="cadet-auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">C/</label>
+                    <input type="text" id="input-callsign" maxlength="16" required placeholder="e.g., Viper, Nova, Apex"
+                        class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 text-sm">
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" onclick="fillCallsign('Viper')" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">Viper</button>
+                        <button type="button" onclick="fillCallsign('Nova')" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">Nova</button>
+                        <button type="button" onclick="fillCallsign('Apex')" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">Apex</button>
+                        <button type="button" onclick="fillCallsign('Falcon')" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">Falcon</button>
+                    </div>
+                </div>
+
+                <div id="flight-select-group">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Assigned Flight</label>
+                    <input type="text" id="input-flight" list="flight-datalist" maxlength="24" required placeholder="Type or select flight (e.g., Viper, Rogue, Bravo)"
+                        class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 text-sm">
+                    <datalist id="flight-datalist"></datalist>
+                    <div id="flight-quick-picks" class="flex flex-wrap gap-1.5 mt-2"></div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm shadow-lg shadow-red-900/40 transition-all">
+                    Enter Competition System <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+            </form>
         </div>
-      `).join("") + `</div>`;
-  }
+    </div>
 
-  function openModal(idx) {
-    const item = catalogItems[idx];
-    document.getElementById("modalCategory").textContent = item.category;
-    document.getElementById("modalTitle").textContent = item.title;
-    document.getElementById("modalSummary").textContent = item.summary;
-    document.getElementById("modalTip").textContent = item.tip;
-    document.getElementById("detailModal").classList.add("open");
-  }
+    <!-- Semester Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="glass-panel rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-red-500/30 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                    <i class="fa-solid fa-rotate-left text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">New Semester Reset</h3>
+                    <p class="text-xs text-slate-400">Clear old usernames &amp; standings</p>
+                </div>
+            </div>
+            <p class="text-sm text-slate-300">
+                This will clear all cadet profiles, points, and flight standings for the new semester. Your Challenge Arena question bank will stay intact.
+            </p>
+            <div class="flex gap-3 pt-2">
+                <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all">
+                    Cancel
+                </button>
+                <button type="button" onclick="confirmSemesterReset()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-900/30 transition-all">
+                    Reset Now
+                </button>
+            </div>
+        </div>
+    </div>
 
-  function closeModal(e) {
-    if (e.target.id === "detailModal") {
-      document.getElementById("detailModal").classList.remove("open");
-    }
-  }
+    <!-- Quizlet Study Link Modal -->
+    <div id="import-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="glass-panel rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-red-500/30 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                        <i class="fa-solid fa-link text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Add Quizlet Link</h3>
+                        <p class="text-xs text-slate-400">Save a Quizlet study deck link for quick access</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeImportModal()" class="text-slate-400 hover:text-white p-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
 
-  function startSortie() {
-    clearInterval(timer);
-    timeLeft = 60;
-    qIndex = 0;
-    currentScore = 0;
-    document.getElementById("scoreDisplay").textContent = currentScore;
-    document.getElementById("timerDisplay").textContent = `${timeLeft}s`;
-    timer = setInterval(() => {
-      timeLeft--;
-      document.getElementById("timerDisplay").textContent = `${timeLeft}s`;
-      if (timeLeft <= 0) finishSortie();
-    }, 1000);
-    renderQuestion();
-  }
+            <form onsubmit="handleImportDeck(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Deck Name</label>
+                    <input type="text" id="link-title" required placeholder="e.g., Det 172 Warrior Knowledge"
+                        class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 text-sm">
+                </div>
 
-  function renderQuestion() {
-    if (qIndex >= questions.length) {
-      finishSortie();
-      return;
-    }
-    const q = questions[qIndex];
-    document.getElementById("quizArea").innerHTML = `
-      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:6px;">Question ${qIndex + 1} of ${questions.length}</p>
-      <h3 style="margin-bottom:12px;">${q.q}</h3>
-      ${q.options.map((opt, i) => `<button class="option-btn" onclick="answerQuestion(${i}, this)">${opt}</button>`).join("")}
-    `;
-  }
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Quizlet URL</label>
+                    <input type="url" id="link-url" required placeholder="https://quizlet.com/..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 text-sm">
+                </div>
 
-  function answerQuestion(choice, btn) {
-    const q = questions[qIndex];
-    const buttons = document.querySelectorAll(".option-btn");
-    buttons.forEach(b => b.disabled = true);
-    if (choice === q.answer) {
-      btn.classList.add("correct");
-      currentScore += 10;
-      state.xp += 10;
-    } else {
-      btn.classList.add("wrong");
-      buttons[q.answer].classList.add("correct");
-    }
-    document.getElementById("scoreDisplay").textContent = currentScore;
-    saveProfile();
-    setTimeout(() => {
-      qIndex++;
-      renderQuestion();
-    }, 750);
-  }
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Topic / Tag (Optional)</label>
+                    <input type="text" id="link-tag" placeholder="e.g., Ranks, Warrior Knowledge, Drill"
+                        class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 text-sm">
+                </div>
 
-  function finishSortie() {
-    clearInterval(timer);
-    state.sorties += 1;
-    saveProfile();
-    document.getElementById("quizArea").innerHTML = `
-      <h3>Sortie Complete, ${state.callsign}!</h3>
-      <p style="margin:8px 0 14px;color:var(--muted);">You scored <strong>${currentScore}</strong> points with ${timeLeft}s remaining.</p>
-      <button class="btn-primary" onclick="startSortie()">Fly Another Sortie</button>
-    `;
-  }
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeImportModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-900/30 transition-all">
+                        Save Link
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-  function updateMemo() {
-    const date = document.getElementById("mDate").value;
-    const mFor = document.getElementById("mFor").value;
-    const mFrom = document.getElementById("mFrom").value;
-    const subj = document.getElementById("mSubj").value;
-    const body = document.getElementById("mBody").value;
-    const sig = document.getElementById("mSig").value;
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-zinc-800 p-0.5 shadow-lg">
+                        <div class="w-full h-full bg-navy-950 rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-star text-red-500 text-sm"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">DET 172</span>
+                            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-red-600/20 text-red-400 border border-red-500/30">VSU Blazers</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-none">Cadet Success • Phase 2</p>
+                    </div>
+                </div>
 
-    const formatted =
-`DEPARTMENT OF THE AIR FORCE
-AIR FORCE RESERVE OFFICER TRAINING CORPS DETACHMENT 172
-VALDOSTA STATE UNIVERSITY, GEORGIA
+                <!-- Active User & Switcher -->
+                <div class="flex items-center gap-3">
+                    <div id="header-user-badge" class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-navy-950 border border-zinc-800">
+                        <!-- Populated by JS -->
+                    </div>
+                    <button onclick="openAuthModal(true)" class="px-3 py-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 text-xs font-semibold text-slate-200 border border-zinc-700 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-repeat"></i>
+                        <span class="hidden sm:inline">Switch Identity</span>
+                    </button>
+                </div>
+            </div>
 
-                                                                ${date}
+            <!-- Navigation Tabs -->
+            <nav class="flex space-x-1 overflow-x-auto pb-2 pt-1 no-scrollbar" id="main-nav">
+                <button onclick="switchTab('profile')" data-tab="profile" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-id-card mr-1.5"></i>Profile
+                </button>
+                <button onclick="switchTab('leaderboards')" data-tab="leaderboards" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-trophy mr-1.5"></i>Leaderboards
+                </button>
+                <button onclick="switchTab('arena')" data-tab="arena" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-bolt mr-1.5"></i>Challenge Arena
+                </button>
+                <button onclick="switchTab('achievements')" data-tab="achievements" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-medal mr-1.5"></i>Achievements
+                </button>
+                <button onclick="switchTab('study')" data-tab="study" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-book-open mr-1.5"></i>Knowledge Base
+                </button>
+                <button onclick="switchTab('quizlets')" data-tab="quizlets" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i>Study Decks
+                </button>
+            </nav>
+        </div>
+    </header>
 
-MEMORANDUM FOR ${mFor}
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-FROM: ${mFrom}
+        <!-- TAB 1: CADET PROFILE -->
+        <section id="tab-profile" class="tab-content space-y-6">
+            <!-- Profile Hero Card -->
+            <div class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-red-600/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+                    <div class="flex items-center gap-4">
+                        <div id="profile-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-red-600 to-zinc-900 border-2 border-red-500/50 flex items-center justify-center text-2xl sm:text-3xl font-black text-white shadow-xl">
+                            V
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h1 id="profile-callsign" class="text-2xl sm:text-3xl font-extrabold text-white">Viper</h1>
+                                <span id="profile-flight-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">
+                                    Alpha Flight
+                                </span>
+                            </div>
+                            <p id="profile-tier" class="text-sm text-red-400 font-semibold mt-1">Tier 1: Airman Basic</p>
+                            <!-- XP Progress -->
+                            <div class="mt-3 w-full sm:w-64">
+                                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                                    <span>Level Progress</span>
+                                    <span id="profile-xp-text">0 / 500 PTS</span>
+                                </div>
+                                <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden border border-zinc-800">
+                                    <div id="profile-xp-bar" class="h-full bg-gradient-to-r from-red-600 to-amber-500 rounded-full transition-all duration-500" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-SUBJECT: ${subj}
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-navy-950/80 border border-zinc-800 rounded-xl p-3 sm:p-4 text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Points</p>
+                            <p id="profile-points" class="text-xl sm:text-2xl font-black text-white mt-1">0</p>
+                        </div>
+                        <div class="bg-navy-950/80 border border-zinc-800 rounded-xl p-3 sm:p-4 text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Streak</p>
+                            <p id="profile-streak" class="text-xl sm:text-2xl font-black text-amber-400 mt-1">0 🔥</p>
+                        </div>
+                        <div class="bg-navy-950/80 border border-zinc-800 rounded-xl p-3 sm:p-4 text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Accuracy</p>
+                            <p id="profile-accuracy" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1">0%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-${body}
+            <!-- Recent Badges & Quick Action -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass-panel rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-bold text-white"><i class="fa-solid fa-award text-amber-400 mr-2"></i>Unlocked Achievements</h3>
+                        <button onclick="switchTab('achievements')" class="text-xs text-red-400 hover:text-red-300 font-semibold">View All →</button>
+                    </div>
+                    <div id="profile-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
 
+                <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-red-950/40 to-zinc-900">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">Ready for Sortie</span>
+                        <h3 class="text-xl font-extrabold text-white mt-3">Enter Challenge Arena</h3>
+                        <p class="text-sm text-slate-300 mt-2">Test your Warrior Knowledge, DAFI 36-2903 standards, and Space Force fundamentals. Earn points for yourself and your Flight.</p>
+                    </div>
+                    <button onclick="switchTab('arena')" class="mt-6 w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-900/30 transition-all">
+                        <i class="fa-solid fa-play mr-2"></i>Launch Timed Quiz
+                    </button>
+                </div>
+            </div>
+        </section>
 
-                                                                ${sig.replace(/\n/g, "\n                                                                ")}`;
-    document.getElementById("memoPreview").textContent = formatted;
-  }
+        <!-- TAB 2: LEADERBOARDS -->
+        <section id="tab-leaderboards" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Det 172 Standings</h2>
+                    <p class="text-sm text-slate-400">Real-time individual &amp; flight-vs-flight competition rankings.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 self-start">
+                    <!-- Leaderboard Toggle -->
+                    <div class="inline-flex p-1 bg-navy-950 rounded-xl border border-zinc-800">
+                        <button onclick="setLeaderboardView('individual')" id="lb-btn-individual" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-red-600 text-white transition-all">
+                            <i class="fa-solid fa-user mr-1.5"></i>Individual
+                        </button>
+                        <button onclick="setLeaderboardView('flight')" id="lb-btn-flight" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                            <i class="fa-solid fa-users mr-1.5"></i>Flight vs Flight
+                        </button>
+                    </div>
+                    <button onclick="openResetModal()" class="px-3.5 py-2.5 rounded-xl bg-red-600/15 hover:bg-red-600/25 text-red-400 border border-red-500/30 text-xs font-bold transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>New Semester</span>
+                    </button>
+                </div>
+            </div>
 
-  function copyMemo() {
-    navigator.clipboard.writeText(document.getElementById("memoPreview").textContent);
-    alert("Formatted memorandum copied to clipboard!");
-  }
+            <!-- Individual Standings -->
+            <div id="lb-individual-view" class="glass-panel rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-slate-400 bg-navy-950/60">
+                                <th class="py-3.5 px-4">Rank</th>
+                                <th class="py-3.5 px-4">Callsign</th>
+                                <th class="py-3.5 px-4">Flight</th>
+                                <th class="py-3.5 px-4 text-center">Streak</th>
+                                <th class="py-3.5 px-4 text-right">Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lb-individual-body" class="divide-y divide-zinc-800/60 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-  function downloadMemo() {
-    const text = document.getElementById("memoPreview").textContent;
-    const blob = new Blob([text], { type: "text/plain" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "Det172_Memorandum.txt";
-    a.click();
-  }
+            <!-- Flight-vs-Flight Standings -->
+            <div id="lb-flight-view" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
 
-  renderBadges();
-  renderCatalog();
-  updateMemo();
-</script>
+        <!-- TAB 3: CHALLENGE ARENA -->
+        <section id="tab-arena" class="tab-content hidden space-y-6">
+            <!-- Arena Setup Screen -->
+            <div id="arena-setup" class="glass-panel rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto text-center space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 text-2xl mx-auto">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Challenge Arena</h2>
+                    <p class="text-sm text-slate-400 mt-1">15 seconds per question • Streak multipliers active</p>
+                </div>
+
+                <div class="text-left space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Select Sortie Domain</label>
+                        <span id="arena-question-count" class="text-[11px] font-bold text-red-400">0 Questions Loaded</span>
+                    </div>
+                    <select id="arena-category" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-red-500">
+                        <option value="All">All Domains (Mixed Sortie)</option>
+                    </select>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm shadow-lg shadow-red-900/40 transition-all">
+                    <i class="fa-solid fa-play mr-2"></i>Launch 5-Question Sortie
+                </button>
+            </div>
+
+            <!-- Active Quiz Screen -->
+            <div id="arena-active" class="hidden glass-panel rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span id="quiz-progress-text" class="text-slate-400">Question 1 of 5</span>
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-multiplier" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">1x Multiplier</span>
+                        <span id="quiz-timer-text" class="px-2.5 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">15s</span>
+                    </div>
+                </div>
+
+                <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden border border-zinc-800">
+                    <div id="quiz-timer-bar" class="h-full bg-red-500 timer-bar" style="width: 100%"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <span id="quiz-category-badge" class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-zinc-800 text-slate-300">Category</span>
+                    <div id="quiz-image-container" class="hidden flex justify-center py-2"></div>
+                    <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-white leading-snug">Question goes here</h3>
+                </div>
+
+                <div id="quiz-options" class="space-y-3">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-sm font-medium"></div>
+
+                <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-all">
+                    Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+            </div>
+
+            <!-- Quiz Summary Screen -->
+            <div id="arena-summary" class="hidden glass-panel rounded-2xl p-6 sm:p-8 max-w-xl mx-auto text-center space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl mx-auto">
+                    <i class="fa-solid fa-flag-checkered"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Sortie Complete!</h2>
+                    <p id="summary-subtitle" class="text-sm text-slate-400 mt-1">Great work!</p>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-navy-950/80 border border-zinc-800 rounded-xl p-3">
+                        <p class="text-[11px] uppercase text-slate-400 font-semibold">Score</p>
+                        <p id="summary-score" class="text-xl font-black text-white mt-1">0/5</p>
+                    </div>
+                    <div class="bg-navy-950/80 border border-zinc-800 rounded-xl p-3">
+                        <p class="text-[11px] uppercase text-slate-400 font-semibold">Points</p>
+                        <p id="summary-points" class="text-xl font-black text-amber-400 mt-1">+0</p>
+                    </div>
+                    <div class="bg-navy-950/80 border border-zinc-800 rounded-xl p-3">
+                        <p class="text-[11px] uppercase text-slate-400 font-semibold">Flight Bonus</p>
+                        <p id="summary-flight" class="text-xl font-black text-red-400 mt-1">+0</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="resetArena()" class="flex-1 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition-all">
+                        New Sortie
+                    </button>
+                    <button onclick="switchTab('leaderboards')" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-all">
+                        View Standings
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: ACHIEVEMENTS -->
+        <section id="tab-achievements" class="tab-content hidden space-y-6">
+            <div>
+                <h2 class="text-2xl font-extrabold text-white">Det 172 Achievements</h2>
+                <p class="text-sm text-slate-400">Unlock badges by hitting streaks, accuracy milestones, and sortie totals.</p>
+            </div>
+            <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- TAB 5: KNOWLEDGE BASE (UNTIMED STUDY) -->
+        <section id="tab-study" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Det 172 Knowledge Base</h2>
+                    <p class="text-sm text-slate-400">Untimed reference library for Warrior Knowledge, Ranks, MAJCOMs, Creeds &amp; Oaths.</p>
+                </div>
+                <!-- Sub-navigation Pills -->
+                <div class="flex flex-wrap gap-1.5 p-1 bg-navy-950 rounded-xl border border-zinc-800 self-start">
+                    <button onclick="switchStudySection('creeds')" data-study="creeds" class="study-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white transition-all">Creeds &amp; Oaths</button>
+                    <button onclick="switchStudySection('warrior')" data-study="warrior" class="study-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">Warrior Knowledge</button>
+                    <button onclick="switchStudySection('ranks')" data-study="ranks" class="study-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">Ranks &amp; Insignia</button>
+                    <button onclick="switchStudySection('majcoms')" data-study="majcoms" class="study-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">MAJCOMs</button>
+                    <button onclick="switchStudySection('writing')" data-study="writing" class="study-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">AF Writing</button>
+                    <button onclick="switchStudySection('pubs')" data-study="pubs" class="study-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">Publications</button>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 1: CREEDS & OATHS -->
+            <div id="study-sec-creeds" class="study-section grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- U.S. Air Force Song -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">The U.S. Air Force Song</h3>
+                            <p class="text-xs text-slate-400">All 4 Stanzas</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-red-400 mb-1">1st Stanza</p>
+                            <p>Off we go into the wild blue yonder,<br>Climbing high into the sun;<br>Here they come zooming to meet our thunder,<br>At 'em boys, give 'er the gun!<br>Down we dive, spouting our flame from under,<br>Off with one helluva roar!<br>We live in fame or go down in flame. Hey!<br>Nothing'll stop the U.S. Air Force!</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-red-400 mb-1">2nd Stanza</p>
+                            <p>Brilliant minds fashioned a crate of thunder,<br>Sent it high into the blue;<br>Valiant hands blasted the world asunder;<br>How they lived God only knew!<br>Boundless souls dreaming of skies to conquer<br>Gave us wings, ever to soar!<br>With scouts before and bombers galore. Hey!<br>Nothing'll stop the U.S. Air Force!</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-red-400 mb-1">3rd Stanza</p>
+                            <p>Here's a toast to the host<br>Of those who love the vastness of the sky,<br>To a friend we send a message of his brother men who fly.<br>We drink to those who gave their all of old,<br>Then down we roar to score the rainbow's pot of gold.<br>A toast to the host of men we boast, the U.S. Air Force!</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-red-400 mb-1">4th Stanza</p>
+                            <p>Off we go into the wild sky yonder,<br>Keep the wings level and true;<br>If you'd live to be a gray-haired wonder<br>Keep the nose out of the blue!<br>Flying men, guarding the nation's border,<br>We'll be there, followed by more!<br>In echelon we carry on.<br>Nothing'll stop the U.S. Air Force!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- U.S. Space Force Song & Oaths -->
+                <div class="space-y-6">
+                    <!-- Space Force Song -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-zinc-700/40 border border-zinc-500/40 flex items-center justify-center text-slate-200">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-white">The U.S. Space Force Song</h3>
+                                <p class="text-xs text-slate-400">Semper Supra</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            We're the mighty watchful eye,<br>
+                            Guardians beyond the blue,<br>
+                            The invisible front line,<br>
+                            Warfighters, brave and true.<br>
+                            Boldly reaching into space,<br>
+                            There's no limit to our sky.<br>
+                            Standing guard both night and day,<br>
+                            We're the Space Force from on high.
+                        </p>
+                    </div>
+
+                    <!-- Oath of Enlistment -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                                <i class="fa-solid fa-hand-fist"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-white">Oath of Enlistment</h3>
+                                <p class="text-xs text-slate-400">Enlisted Personnel</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            "I, (state your name), do solemnly swear (or affirm) that I will support and defend the Constitution of the United States against all enemies, foreign and domestic; that I will bear true faith and allegiance to the same; and that I will obey the orders of the President of the United States and the orders of the officers appointed over me, according to regulations and the Uniform Code of Military Justice. So help me God (optional)."
+                        </p>
+                    </div>
+
+                    <!-- Oath of Office -->
+                    <div class="glass-panel rounded-2xl p-6 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-white">Oath of Office</h3>
+                                <p class="text-xs text-slate-400">Commissioned Officers</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            "I, (state your name), having been appointed a Second Lieutenant in the United States Air Force, do solemnly swear (or affirm) that I will support and defend the Constitution of the United States against all enemies, foreign and domestic; that I will bear true faith and allegiance to the same; that I take this obligation freely, without any mental reservation or purpose of evasion; and that I will well and faithfully discharge the duties of the office upon which I am about to enter. So help me God (optional)."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 2: BASIC WARRIOR KNOWLEDGE -->
+            <div id="study-sec-warrior" class="study-section hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-shield-halved text-red-400 mr-2"></i>Core Values, Honor Code &amp; Missions</h3>
+                    <div class="space-y-3 text-sm text-slate-300">
+                        <div class="p-3 rounded-xl bg-navy-950/70 border border-zinc-800">
+                            <p class="text-xs font-bold uppercase text-red-400">Air Force Core Values</p>
+                            <p class="mt-1">Integrity First • Service Before Self • Excellence In All We Do</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950/70 border border-zinc-800">
+                            <p class="text-xs font-bold uppercase text-red-400">Cadet Honor Code</p>
+                            <p class="mt-1">We will not lie, steal, or cheat, nor tolerate among us anyone who does.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950/70 border border-zinc-800">
+                            <p class="text-xs font-bold uppercase text-amber-400">Key Birthdays</p>
+                            <p class="mt-1">USAF: 18 September 1947 • USSF: 20 December 2019 • SPACECOM: 29 August 2019</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950/70 border border-zinc-800">
+                            <p class="text-xs font-bold uppercase text-emerald-400">Missions</p>
+                            <p class="mt-1"><strong>Air Force:</strong> To fly, fight, and win... airpower anytime, anywhere.<br>
+                            <strong>Space Force:</strong> Secure our nation's interests in, from, and to space.<br>
+                            <strong>AFROTC:</strong> Develop Air and Space Force leaders of character whom we expect to fight and win our nation's wars.<br>
+                            <strong>Holm Center:</strong> We build leaders.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-comments text-amber-400 mr-2"></i>7 Standard Responses</h3>
+                        <ul class="space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+                            <li>Yes Sir/Ma'am</li>
+                            <li>No Sir/Ma'am</li>
+                            <li>Sir/Ma'am, I do not know</li>
+                            <li>Sir/Ma'am, I do not understand</li>
+                            <li>Sir/Ma'am, may I ask a question</li>
+                            <li>Sir/Ma'am, may I make a statement</li>
+                            <li>No excuse Sir/Ma'am</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-scale-balanced text-red-400 mr-2"></i>Code of Conduct (Articles 1–6)</h3>
+                        <div class="space-y-2 text-xs text-slate-300 leading-relaxed">
+                            <p><strong>Article I:</strong> I am an American, fighting in the forces which guard my country and our way of life. I am prepared to give my life in their defense.</p>
+                            <p><strong>Article II:</strong> I will never surrender of my own free will. If in command, I will never surrender the members of my command while they still have the means to resist.</p>
+                            <p><strong>Article III:</strong> If I am captured, I will continue to resist by all means available. I will make every effort to escape and aid others to escape.</p>
+                            <p><strong>Article IV:</strong> If I become a prisoner of war, I will keep faith with my fellow prisoners. I will give no information nor take part in any action which might be harmful to my comrades.</p>
+                            <p><strong>Article V:</strong> When questioned, should I become a prisoner of war, I am required to give name, rank, service number, and date of birth.</p>
+                            <p><strong>Article VI:</strong> I will never forget that I am an American, fighting for freedom, responsible for my actions, and dedicated to the principles which made my country free.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 3: RANKS & INSIGNIA (WITH IMAGES) -->
+            <div id="study-sec-ranks" class="study-section hidden space-y-6">
+                <div id="ranks-reference-container" class="space-y-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 4: MAJCOMS & FIELD COMMANDS -->
+            <div id="study-sec-majcoms" class="study-section hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-jet-fighter text-red-400 mr-2"></i>U.S. Air Force MAJCOMs</h3>
+                    <div class="space-y-2 text-sm text-slate-300">
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">ACC</span><span class="text-xs text-slate-400 text-right">Joint Base Langley-Eustis, VA</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">AETC</span><span class="text-xs text-slate-400 text-right">Joint Base San Antonio-Randolph, TX</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">AFGSC</span><span class="text-xs text-slate-400 text-right">Barksdale AFB, LA</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">AFMC</span><span class="text-xs text-slate-400 text-right">Wright-Patterson AFB, OH</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">AFRC</span><span class="text-xs text-slate-400 text-right">Robins AFB, GA</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">AFSOC</span><span class="text-xs text-slate-400 text-right">Hurlburt Field, FL</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">AMC</span><span class="text-xs text-slate-400 text-right">Scott AFB, IL</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">PACAF</span><span class="text-xs text-slate-400 text-right">Joint Base Pearl Harbor-Hickam, HI</span></div>
+                        <div class="p-2.5 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">USAFE-AFAFRICA</span><span class="text-xs text-slate-400 text-right">Ramstein AFB, Germany</span></div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-3 self-start">
+                    <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-satellite text-slate-200 mr-2"></i>U.S. Space Force Field Commands</h3>
+                    <div class="space-y-2 text-sm text-slate-300">
+                        <div class="p-3 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">Space Operations Command (SpOC)</span><span class="text-xs text-slate-400 text-right">Peterson SFB, CO</span></div>
+                        <div class="p-3 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">Space Systems Command (SSC)</span><span class="text-xs text-slate-400 text-right">Los Angeles SFB, CA</span></div>
+                        <div class="p-3 rounded-lg bg-navy-950/70 border border-zinc-800 flex justify-between gap-2"><span class="font-bold text-white">Space Training &amp; Readiness Command (STARCOM)</span><span class="text-xs text-slate-400 text-right">Peterson SFB, CO</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 5: AF WRITING (TONGUE & QUILL) -->
+            <div id="study-sec-writing" class="study-section hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Official Memorandum -->
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Official Memorandum</h3>
+                            <p class="text-xs text-slate-400">AFH 33-337 • Tongue &amp; Quill</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-navy-950/80 border border-zinc-800 text-xs text-slate-300 font-mono space-y-2 leading-relaxed">
+                        <p class="text-right text-slate-400">DD MMM YYYY</p>
+                        <p><strong>MEMORANDUM FOR</strong> DET 172/CC</p>
+                        <p><strong>FROM:</strong> C/4C [LAST NAME]</p>
+                        <p><strong>SUBJECT:</strong> [Clear, Concise Title]</p>
+                        <p class="pt-1">1. <strong>Purpose.</strong> State the reason for the memo in the first sentence.</p>
+                        <p>2. <strong>Discussion.</strong> Provide key details, facts, or justification.</p>
+                        <p class="pt-2 text-right text-slate-400">FIRST M. LAST, C/4C, AFROTC<br>Cadet Flight Member</p>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Tip: 1-inch margins, Times New Roman 12pt, single-spaced, double-spaced between paragraphs.</p>
+                </div>
+
+                <!-- Talking Paper -->
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                            <i class="fa-solid fa-list-ul"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Talking Paper</h3>
+                            <p class="text-xs text-slate-400">Quick-Reference Bullet Format</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-navy-950/80 border border-zinc-800 text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <p class="text-center font-bold text-white uppercase">TALKING PAPER<br>ON<br>[TOPIC IN ALL CAPS]</p>
+                        <p>- <strong>PURPOSE:</strong> One-line summary of the goal.</p>
+                        <p>- <strong>BACKGROUND:</strong> Brief context or history.</p>
+                        <p>- <strong>DISCUSSION:</strong></p>
+                        <p class="pl-3">-- Key point 1 (concise, telegraphic style)</p>
+                        <p class="pl-3">-- Key point 2 (facts, numbers, dates)</p>
+                        <p>- <strong>RECOMMENDATION:</strong> Clear action requested.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Tip: Strictly 1 page. Designed for a briefer to scan quickly during a meeting.</p>
+                </div>
+
+                <!-- Background Paper -->
+                <div class="glass-panel rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Background Paper</h3>
+                            <p class="text-xs text-slate-400">Detailed Issue Summary</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-navy-950/80 border border-zinc-800 text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <p class="text-center font-bold text-white uppercase">BACKGROUND PAPER<br>ON<br>[SUBJECT IN ALL CAPS]</p>
+                        <p><strong>PURPOSE:</strong> Why this paper is being written.</p>
+                        <p><strong>BACKGROUND:</strong> Detailed history, origin, and relevant policies.</p>
+                        <p><strong>DISCUSSION:</strong> Thorough analysis of pros, cons, and impacts.</p>
+                        <p><strong>CONCLUSION / RECOMMENDATION:</strong> Summary and proposed way forward.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Tip: Longer and more detailed than a Talking Paper; uses full sentences and narrative paragraphs.</p>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 6: OFFICIAL PUBLICATIONS & LINKS -->
+            <div id="study-sec-pubs" class="study-section hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Air Force Publications -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Air Force Publications</h3>
+                            <p class="text-xs text-slate-400">Official DAFI, DAFMAN &amp; AFH Links</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <a href="https://static.e-publishing.af.mil/production/1/af_a1/publication/dafi36-2903/dafi36-2903.pdf" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">DAFI 36-2903</p>
+                                <p class="text-xs text-slate-400">Dress and Personal Appearance of DAF Personnel</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                        <a href="https://static.e-publishing.af.mil/production/1/af_a1/publication/dafman36-2203/dafman36-2203.pdf" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">DAFMAN 36-2203</p>
+                                <p class="text-xs text-slate-400">Drill and Ceremonies</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                        <a href="https://static.e-publishing.af.mil/production/1/saf_cn/publication/afh33-337/afh33-337.pdf" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">AFH 33-337 (The Tongue and Quill)</p>
+                                <p class="text-xs text-slate-400">Official Air Force Writing &amp; Briefing Guide</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                        <a href="https://www.e-publishing.af.mil/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">AF e-Publishing Portal</p>
+                                <p class="text-xs text-slate-400">Search all official USAF &amp; USSF directives</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Space Force & AFROTC Resources -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-zinc-700/40 border border-zinc-500/40 flex items-center justify-center text-slate-200">
+                            <i class="fa-solid fa-shuttle-space"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Space Force &amp; AFROTC</h3>
+                            <p class="text-xs text-slate-400">Official Portals &amp; Guardian Resources</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <a href="https://www.spaceforce.mil/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">U.S. Space Force Official Site</p>
+                                <p class="text-xs text-slate-400">Mission, Guardians, News &amp; Leadership</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                        <a href="https://www.e-publishing.af.mil/Product-Index/#/?view=pubs&orgID=10141&catID=1&series=-1&modID=449&tabID=131" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">Space Force Publications (SPF)</p>
+                                <p class="text-xs text-slate-400">Official USSF Directives &amp; Doctrine</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                        <a href="https://www.afrotc.com/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">AFROTC Official Website</p>
+                                <p class="text-xs text-slate-400">Scholarships, Field Training &amp; Career Info</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                        <a href="https://www.valdosta.edu/colleges/arts-sciences/afrotc/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between gap-3 transition-all">
+                            <div>
+                                <p class="text-sm font-bold text-white">Detachment 172 (Valdosta State)</p>
+                                <p class="text-xs text-slate-400">Official VSU AFROTC Detachment Page</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-red-400 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Det 172 Socials Footer -->
+    <footer class="border-t border-zinc-800/80 bg-navy-950/80 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-slate-400 text-center sm:text-left">
+                <span class="font-bold text-white">AFROTC Detachment 172</span> • Valdosta State University Blazers
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://youtube.com/@det172blazercorps?si=WM64iLnd6GvD98i-" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-red-600/20 border border-zinc-800 hover:border-red-500/40 text-xs font-semibold text-slate-300 hover:text-red-400 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-youtube text-red-500 text-sm"></i> YouTube
+                </a>
+                <a href="https://www.instagram.com/det_172?avpt=Y2d3ZnZlcnJqeDB2" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-pink-600/20 border border-zinc-800 hover:border-pink-500/40 text-xs font-semibold text-slate-300 hover:text-pink-400 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-instagram text-pink-500 text-sm"></i> Instagram
+                </a>
+                <a href="https://www.facebook.com/share/1CHDS2xQjZ/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-blue-600/20 border border-zinc-800 hover:border-blue-500/40 text-xs font-semibold text-slate-300 hover:text-blue-400 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-facebook text-blue-500 text-sm"></i> Facebook
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. INITIAL DATA & STATE MANAGEMENT
+        // ==========================================
+        const STORAGE_KEY = 'det172_phase2_state_v1';
+
+        const DEFAULT_QUESTIONS = [
+            // Warrior Knowledge (6)
+            {
+                category: 'Warrior Knowledge',
+                question: 'What are the three Air Force Core Values?',
+                options: [
+                    'Integrity First, Service Before Self, Excellence In All We Do',
+                    'Honor, Courage, Commitment',
+                    'Duty, Honor, Country',
+                    'Respect, Integrity, Valor'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'In what year was the United States Air Force established as a separate branch?',
+                options: ['1945', '1947', '1950', '1941'],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Who is known as the "Father of the Air Force" and served as the first Chief of Staff of the USAF?',
+                options: ['Gen Hap Arnold', 'Gen Billy Mitchell', 'Gen Carl Spaatz', 'Gen Curtis LeMay'],
+                correct: 2
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the official motto of the United States Air Force?',
+                options: ['Aim High... Fly-Fight-Win', 'Above All', 'Semper Supra', 'Off We Go'],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Which Air Force Core Value is defined as the willingness to do what is right even when no one is looking?',
+                options: ['Service Before Self', 'Excellence In All We Do', 'Integrity First', 'Moral Courage'],
+                correct: 2
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the mission of Air Force ROTC?',
+                options: [
+                    'To train enlisted personnel for technical specialties',
+                    'To develop leaders of character for tomorrow\'s Air Force and Space Force',
+                    'To conduct basic military training for all recruits',
+                    'To manage active-duty squadron deployments'
+                ],
+                correct: 1
+            },
+
+            // DAFI 36-2903 (6)
+            {
+                category: 'DAFI 36-2903',
+                question: 'When walking in uniform, which hand must remain free to salute?',
+                options: ['Left hand', 'Right hand', 'Both hands', 'Neither hand'],
+                correct: 1
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'What is the maximum authorized bulk of hair for male cadets in uniform?',
+                options: ['1 inch', '2 inches', '2.5 inches', '3 inches'],
+                correct: 2
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'On the Air Force OCP uniform (per DAFI 36-2903), how is the U.S. flag patch worn?',
+                options: [
+                    'On the left shoulder, full color',
+                    'On the right shoulder, facing forward (stars to the right)',
+                    'On the left chest pocket',
+                    'On the back of the patrol cap'
+                ],
+                correct: 1
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'When wearing the service dress uniform, how many rings are authorized total across both hands?',
+                options: ['1', '2', '3', '4'],
+                correct: 2
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'What color socks are authorized with the OCP uniform?',
+                options: ['Black only', 'White or black', 'Tan or coyote brown', 'Sage green only'],
+                correct: 2
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'When outdoors in uniform, when is it NOT required to wear headgear?',
+                options: [
+                    'When walking between buildings',
+                    'In a designated "No Hat, No Salute" area',
+                    'When carrying a backpack',
+                    'During evening hours after retreat'
+                ],
+                correct: 1
+            },
+
+            // Ranks & Insignia (6)
+            {
+                category: 'Ranks & Insignia',
+                question: 'What is the pay grade of a Captain in the U.S. Air Force?',
+                options: ['O-1', 'O-2', 'O-3', 'O-4'],
+                correct: 2
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'Which enlisted rank is the first to wear a star on their chevron?',
+                options: ['Senior Airman', 'Staff Sergeant', 'Technical Sergeant', 'Master Sergeant'],
+                correct: 0
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'What insignia does a Major (O-4) wear?',
+                options: ['Silver Oak Leaf', 'Gold Oak Leaf', 'Silver Eagle', 'Two Silver Bars'],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'Which Air Force officer rank wears a Silver Eagle insignia?',
+                options: ['Lieutenant Colonel (O-5)', 'Colonel (O-6)', 'Brigadier General (O-7)', 'Major (O-4)'],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'What is the pay grade of a Senior Master Sergeant?',
+                options: ['E-6', 'E-7', 'E-8', 'E-9'],
+                correct: 2
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'How many stars does a Lieutenant General wear?',
+                options: ['1', '2', '3', '4'],
+                correct: 2
+            },
+
+            // Space Force (6)
+            {
+                category: 'Space Force',
+                question: 'What is the official motto of the United States Space Force?',
+                options: ['Aim High', 'Semper Supra', 'Always Ready', 'Above All'],
+                correct: 1
+            },
+            {
+                category: 'Space Force',
+                question: 'What are members of the U.S. Space Force called?',
+                options: ['Spacemen', 'Sentinels', 'Guardians', 'Vanguards'],
+                correct: 2
+            },
+            {
+                category: 'Space Force',
+                question: 'In what year was the United States Space Force officially established?',
+                options: ['2018', '2019', '2020', '2021'],
+                correct: 1
+            },
+            {
+                category: 'Space Force',
+                question: 'What does "Semper Supra" translate to in English?',
+                options: ['Always Above', 'Forever Forward', 'Beyond the Stars', 'First in Space'],
+                correct: 0
+            },
+            {
+                category: 'Space Force',
+                question: 'What is the E-1 enlisted rank title in the U.S. Space Force?',
+                options: ['Airman Basic', 'Specialist 1', 'Guardian Basic', 'Cadet'],
+                correct: 1
+            },
+            {
+                category: 'Space Force',
+                question: 'What is the central geometric symbol on the U.S. Space Force seal and flag?',
+                options: ['A star', 'A delta', 'A falcon', 'An orbit ring'],
+                correct: 1
+            },
+
+            // Visual Guess the Rank Questions (Cadet Ranks & USAF/USSF)
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Rank insignia (1 thin stripe):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="31" width="80" height="8" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet 4th Class (C/4C)', 'Cadet 3rd Class (C/3C)', 'Cadet Second Lieutenant (C/2d Lt)', 'Cadet First Lieutenant (C/1st Lt)'],
+                correct: 0
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Rank insignia (2 thin stripes):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="23" width="80" height="8" rx="2" fill="#cbd5e1"/><rect x="20" y="39" width="80" height="8" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet 4th Class (C/4C)', 'Cadet 3rd Class (C/3C)', 'Cadet Captain (C/Capt)', 'Cadet Second Lieutenant (C/2d Lt)'],
+                correct: 1
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Officer Rank insignia (1 thick stripe):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="26" width="80" height="18" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet 4th Class (C/4C)', 'Cadet Second Lieutenant (C/2d Lt)', 'Cadet First Lieutenant (C/1st Lt)', 'Cadet Captain (C/Capt)'],
+                correct: 1
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Officer Rank insignia (1 thick stripe, 1 thin stripe):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="18" width="80" height="18" rx="2" fill="#cbd5e1"/><rect x="20" y="44" width="80" height="8" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet Second Lieutenant (C/2d Lt)', 'Cadet First Lieutenant (C/1st Lt)', 'Cadet Captain (C/Capt)', 'Cadet Major (C/Maj)'],
+                correct: 1
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Officer Rank insignia (2 thick stripes):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="13" width="80" height="18" rx="2" fill="#cbd5e1"/><rect x="20" y="39" width="80" height="18" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet First Lieutenant (C/1st Lt)', 'Cadet Captain (C/Capt)', 'Cadet Major (C/Maj)', 'Cadet Lieutenant Colonel (C/Lt Col)'],
+                correct: 1
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Officer Rank insignia (1 thick, 1 thin, 1 thick stripe):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="8" width="80" height="15" rx="2" fill="#cbd5e1"/><rect x="20" y="31" width="80" height="7" rx="2" fill="#cbd5e1"/><rect x="20" y="46" width="80" height="15" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet Captain (C/Capt)', 'Cadet Major (C/Maj)', 'Cadet Lieutenant Colonel (C/Lt Col)', 'Cadet Colonel (C/Col)'],
+                correct: 1
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Officer Rank insignia (3 thick stripes):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="8" width="80" height="14" rx="2" fill="#cbd5e1"/><rect x="20" y="28" width="80" height="14" rx="2" fill="#cbd5e1"/><rect x="20" y="48" width="80" height="14" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet Major (C/Maj)', 'Cadet Lieutenant Colonel (C/Lt Col)', 'Cadet Colonel (C/Col)', 'Cadet Captain (C/Capt)'],
+                correct: 1
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Identify this AFROTC Cadet Officer Rank insignia (4 thick stripes):',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="20" y="6" width="80" height="11" rx="2" fill="#cbd5e1"/><rect x="20" y="21" width="80" height="11" rx="2" fill="#cbd5e1"/><rect x="20" y="36" width="80" height="11" rx="2" fill="#cbd5e1"/><rect x="20" y="51" width="80" height="11" rx="2" fill="#cbd5e1"/></svg>`,
+                options: ['Cadet Major (C/Maj)', 'Cadet Lieutenant Colonel (C/Lt Col)', 'Cadet Colonel (C/Col)', 'Cadet Captain (C/Capt)'],
+                correct: 2
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'Which AFROTC class year corresponds to Cadet 4th Class (C/4C) and Cadet 3rd Class (C/3C)?',
+                options: [
+                    'AS100 (C/4C) and AS200 (C/3C)',
+                    'AS200 (C/4C) and AS300 (C/3C)',
+                    'AS300 (C/4C) and AS400 (C/3C)',
+                    'AS100 (C/4C) and AS400 (C/3C)'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Cadet Ranks',
+                question: 'In AFROTC, what are "Soft Ranks" typically worn on?',
+                options: [
+                    'The Service Dress coat lapels',
+                    'The OCP uniform chest tab or lightweight blue shirt shoulder loops',
+                    'The PT uniform shorts',
+                    'The flight cap'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'Identify this U.S. Air Force / Space Force Officer rank insignia:',
+                imageSvg: `<svg viewBox="0 0 120 70" class="w-32 h-20 rounded-xl bg-navy-950 border border-zinc-700 p-2"><rect x="34" y="12" width="18" height="46" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><rect x="68" y="12" width="18" height="46" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><line x1="52" y1="24" x2="68" y2="24" stroke="#cbd5e1" stroke-width="4"/><line x1="52" y1="46" x2="68" y2="46" stroke="#cbd5e1" stroke-width="4"/></svg>`,
+                options: ['First Lieutenant (O-2)', 'Captain (O-3)', 'Major (O-4)', 'Colonel (O-6)'],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'What is the pay grade and stripe count for an Air Force Staff Sergeant?',
+                options: ['E-4 (3 stripes)', 'E-5 (4 stripes)', 'E-6 (5 stripes)', 'E-7 (6 stripes)'],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'What is the pay grade and stripe count for an Air Force Technical Sergeant?',
+                options: ['E-5 (4 stripes)', 'E-6 (5 stripes)', 'E-7 (6 stripes)', 'E-8 (7 stripes)'],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'Which enlisted rank wears 8 stripes with a white star in the center?',
+                options: ['Chief Master Sergeant (E-9)', 'First Sergeant (E-9)', 'Command Chief Master Sergeant (E-9)', 'Senior Master Sergeant (E-8)'],
+                correct: 2
+            },
+
+            // AFROTC Warrior Knowledge 2026 (from Quizlet set)
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the AFROTC Cadet Honor Code?',
+                options: [
+                    'We will not lie, steal, or cheat, nor tolerate among us anyone who does.',
+                    'Integrity First, Service Before Self, Excellence In All We Do.',
+                    'I will never leave an Airman behind, I will never falter, and I will not fail.',
+                    'Duty, Honor, Country.'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the official mission of the Holm Center?',
+                options: [
+                    'To fly, fight, and win',
+                    'We build leaders',
+                    'Train and evaluate cadets',
+                    'Develop Air and Space Force officers'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the AFROTC Field Training mission?',
+                options: [
+                    'To commission cadets directly into active duty',
+                    'Train and evaluate cadets in AF institutional competencies, preparing them for the professional officer course',
+                    'To teach basic flight and navigation skills',
+                    'To conduct physical fitness assessments only'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Which of the following is NOT one of the 7 Standard Responses?',
+                options: [
+                    'Sir/Ma\'am, I do not know',
+                    'Sir/Ma\'am, may I ask a question',
+                    'Sir/Ma\'am, I will find out',
+                    'No excuse Sir/Ma\'am'
+                ],
+                correct: 2
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Which Article of the Code of Conduct states: "I will never surrender of my own free will"?',
+                options: ['1st Article', '2nd Article', '3rd Article', '4th Article'],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Under the 5th Article of the Code of Conduct, what four pieces of information are you required to give if captured?',
+                options: [
+                    'Name, rank, unit, and home of record',
+                    'Name, rank, service number, and date of birth',
+                    'Name, SSN, squadron, and mission',
+                    'Rank, branch, base, and commander'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Where is Air Combat Command (ACC) headquartered?',
+                options: [
+                    'Joint Base San Antonio-Randolph, TX',
+                    'Joint Base Langley-Eustis, VA',
+                    'Barksdale AFB, LA',
+                    'Scott AFB, IL'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Where is Air Education and Training Command (AETC) headquartered?',
+                options: [
+                    'Joint Base San Antonio-Randolph, TX',
+                    'Wright-Patterson AFB, OH',
+                    'Robins AFB, GA',
+                    'Hurlburt Field, FL'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Where is Air Force Global Strike Command (AFGSC) headquartered?',
+                options: [
+                    'Scott AFB, IL',
+                    'Barksdale AFB, LA',
+                    'Ramstein AFB, Germany',
+                    'Joint Base Pearl Harbor-Hickam, HI'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Where is Air Force Materiel Command (AFMC) headquartered?',
+                options: [
+                    'Wright-Patterson AFB, OH',
+                    'Robins AFB, GA',
+                    'Joint Base Langley-Eustis, VA',
+                    'Hurlburt Field, FL'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Where is Air Mobility Command (AMC) headquartered?',
+                options: [
+                    'Barksdale AFB, LA',
+                    'Scott AFB, IL',
+                    'Joint Base Pearl Harbor-Hickam, HI',
+                    'Robins AFB, GA'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Where is Air Force Special Operations Command (AFSOC) headquartered?',
+                options: [
+                    'Hurlburt Field, FL',
+                    'Wright-Patterson AFB, OH',
+                    'Joint Base Langley-Eustis, VA',
+                    'Peterson SFB, CO'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Which stanza of the Airman\'s Creed includes the line "Wingman, leader, warrior"?',
+                options: ['1st Stanza', '2nd Stanza', '3rd Stanza', '4th Stanza'],
+                correct: 3
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Who said: "Integrity is the fundamental premise for military service in a free society"?',
+                options: [
+                    'Gen Charles A. Gabriel',
+                    'Gen Bernard Schriever',
+                    'Gen Lori J. Robinson',
+                    'Gen Mark A. Welsh III'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Space Force',
+                question: 'What is the official birthday of the U.S. Space Force?',
+                options: ['29 August 2019', '20 December 2019', '18 September 1947', '1 October 2020'],
+                correct: 1
+            },
+            {
+                category: 'Space Force',
+                question: 'What is the official birthday of U.S. Space Command (SPACECOM)?',
+                options: ['29 August 2019', '20 December 2019', '15 January 2020', '4 July 2019'],
+                correct: 0
+            },
+            {
+                category: 'Space Force',
+                question: 'Where is Space Operations Command (SpOC) headquartered?',
+                options: [
+                    'Los Angeles SFB, CA',
+                    'Peterson Space Force Base, CO',
+                    'Vandenberg SFB, CA',
+                    'Patrick SFB, FL'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Space Force',
+                question: 'Where is Space Systems Command (SSC) headquartered?',
+                options: [
+                    'Peterson SFB, CO',
+                    'Los Angeles Space Force Base, CA',
+                    'Buckley SFB, CO',
+                    'Schriever SFB, CO'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Space Force',
+                question: 'What is the E-4 enlisted rank title in the U.S. Space Force?',
+                options: ['Senior Airman', 'Specialist 4', 'Sergeant', 'Corporal'],
+                correct: 1
+            },
+            {
+                category: 'Space Force',
+                question: 'Who said: "In the long haul, our safety as a nation may depend upon achieving space superiority"?',
+                options: [
+                    'Gen B. Chance Saltzman',
+                    'Gen Bernard Schriever',
+                    'Gen John W. Raymond',
+                    'Gen Carl Spaatz'
+                ],
+                correct: 1
+            },
+
+            // Drill & Marching (10)
+            {
+                category: 'Drill & Marching',
+                question: 'What is the length of a standard marching step (Quick Time) in the U.S. Air Force?',
+                options: ['24 inches', '30 inches', '36 inches', '18 inches'],
+                correct: 1
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'What is the cadence (steps per minute) for Quick Time marching?',
+                options: ['100–120 steps per minute', '110–130 steps per minute', '120–140 steps per minute', '180 steps per minute'],
+                correct: 0
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'What is the cadence for Double Time marching?',
+                options: ['120 steps per minute', '150 steps per minute', '180 steps per minute', '200 steps per minute'],
+                correct: 2
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'At "Open Ranks, March", how many paces forward does the first (front) rank take in a 4-rank flight?',
+                options: ['1 pace', '2 paces', '3 paces', '4 paces'],
+                correct: 2
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'When executing "Dress Right, Dress", which way does the flight turn their heads?',
+                options: ['To the left', 'To the right', 'Straight ahead', '45 degrees down'],
+                correct: 1
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'What is the normal interval between cadets in line formation (arm\'s length)?',
+                options: ['Approximately 10 inches', 'Approximately 24 inches', 'Approximately 30 inches', 'Approximately 40 inches (arm\'s length)'],
+                correct: 3
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'On which foot is the command "Halt" given when marching?',
+                options: ['Left foot only', 'Right foot only', 'Either foot', 'Only while marking time'],
+                correct: 2
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'When executing "About Face", you pivot 180 degrees to the:',
+                options: ['Left', 'Right', 'Either direction', 'Nearest flank'],
+                correct: 1
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'In a flight formation, who is positioned at the front right of the flight?',
+                options: ['Flight Commander', 'Flight Sergeant', 'Element Leader (1st Element)', 'Guidon Bearer'],
+                correct: 2
+            },
+            {
+                category: 'Drill & Marching',
+                question: 'What is the distance between elements (front-to-back) in a flight formation?',
+                options: ['24 inches', '30 inches', '40 inches', '45 inches'],
+                correct: 2
+            },
+
+            // AS100 / AS250 Warrior Knowledge & Customs (12)
+            {
+                category: 'Warrior Knowledge',
+                question: 'When reporting in to an officer\'s office, how many paces away from the desk do you halt?',
+                options: ['1 pace', '2 paces', '3 paces', '4 paces'],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the proper reporting statement when entering an officer\'s office?',
+                options: [
+                    '"Sir/Ma\'am, Cadet [Last Name] reporting for duty."',
+                    '"Sir/Ma\'am, Cadet [Last Name] reports as ordered."',
+                    '"Good morning Sir/Ma\'am, Cadet [Last Name] here."',
+                    '"Sir/Ma\'am, requesting permission to speak."'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'When walking with a senior-ranking officer, on which side should the junior cadet walk?',
+                options: ['To the right of the officer', 'To the left of the officer', 'Two paces behind', 'One pace ahead'],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the NATO phonetic alphabet word for the letter "M"?',
+                options: ['Metro', 'Mike', 'Master', 'Lima'],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the NATO phonetic alphabet word for the letter "W"?',
+                options: ['Whiskey', 'Victor', 'Walter', 'Yankee'],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'In 24-hour military time, what is 7:45 PM?',
+                options: ['1745', '1845', '1945', '2045'],
+                correct: 2
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What does "GMC" stand for in AFROTC?',
+                options: [
+                    'General Military Course',
+                    'General Management Cadre',
+                    'Graduate Military Corps',
+                    'Ground Mission Command'
+                ],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What does "POC" stand for in AFROTC?',
+                options: [
+                    'Point of Contact',
+                    'Professional Officer Course',
+                    'Primary Operations Cadre',
+                    'Pre-Officer Candidate'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'When the National Anthem or "To the Colors" is played outdoors in uniform, what should you do?',
+                options: [
+                    'Stand at parade rest',
+                    'Face the flag (or music), come to attention, and salute',
+                    'Place your right hand over your heart',
+                    'Continue walking briskly'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'When indoors in uniform and the National Anthem is played, what should you do?',
+                options: [
+                    'Salute the flag',
+                    'Stand at attention facing the flag (do not salute)',
+                    'Stand at parade rest',
+                    'Sit quietly'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'What is the official Air Force birthday?',
+                options: ['18 September 1947', '20 December 2019', '14 June 1775', '4 July 1776'],
+                correct: 0
+            },
+            {
+                category: 'Warrior Knowledge',
+                question: 'Which AFROTC scholarship/program is designed for students joining as sophomores to complete GMC in one year?',
+                options: ['AS100', 'AS250', 'AS300', 'AS500'],
+                correct: 1
+            },
+
+            // DAFI 36-2903 (6)
+            {
+                category: 'DAFI 36-2903',
+                question: 'What is a "gigline" in the Air Force Blues uniform?',
+                options: [
+                    'The crease down the front of the trousers',
+                    'The vertical alignment of the shirt placket, belt buckle, and trouser fly',
+                    'The spacing between ribbons on the service coat',
+                    'The seam on the flight cap'
+                ],
+                correct: 1
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'When wearing the Air Force PT uniform, what is the rule for the PT shirt?',
+                options: [
+                    'It may be worn untucked at all times',
+                    'It must be tucked into the PT shorts/pants at all times',
+                    'Only officers must tuck it in',
+                    'It is optional during group PT'
+                ],
+                correct: 1
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'When wearing the Air Force Blues short-sleeve shirt without a tie, which button may be unbuttoned?',
+                options: ['Only the top collar button', 'Top two buttons', 'None', 'All buttons'],
+                correct: 0
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'What color undershirt is authorized with the OCP uniform?',
+                options: ['Black', 'White', 'Coyote brown (tan 499)', 'Navy blue'],
+                correct: 2
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'When wearing the flight cap, where should the front crease be positioned?',
+                options: [
+                    'Centered on the forehead, approximately 1 inch above the eyebrows',
+                    'Tilted 45 degrees to the right',
+                    'Resting on the bridge of the nose',
+                    'Pulled back to the hairline'
+                ],
+                correct: 0
+            },
+            {
+                category: 'DAFI 36-2903',
+                question: 'Are smartwatches authorized in uniform?',
+                options: [
+                    'No, never',
+                    'Yes, if conservative in color (black, silver, gold, or dark blue/brown)',
+                    'Only during PT',
+                    'Only for POC cadets'
+                ],
+                correct: 1
+            },
+
+            // Ranks & Insignia (4)
+            {
+                category: 'Ranks & Insignia',
+                question: 'What is the pay grade of a First Lieutenant in the U.S. Air Force?',
+                options: ['O-1', 'O-2', 'O-3', 'O-4'],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'Which enlisted rank is the highest non-commissioned officer (NCO) tier?',
+                options: ['Senior Airman (E-4)', 'Staff Sergeant (E-5)', 'Technical Sergeant (E-6)', 'Master Sergeant (E-7)'],
+                correct: 2
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'What is the pay grade of a Brigadier General?',
+                options: ['O-6', 'O-7', 'O-8', 'O-9'],
+                correct: 1
+            },
+            {
+                category: 'Ranks & Insignia',
+                question: 'How many stripes does an Air Force Master Sergeant (E-7) wear?',
+                options: ['5 stripes', '6 stripes', '7 stripes', '8 stripes'],
+                correct: 1
+            }
+        ];
+
+        const ACHIEVEMENTS_LIST = [
+            { id: 'first_sortie', title: 'First Sortie', desc: 'Complete your first Challenge Arena quiz.', icon: 'fa-plane-departure', color: 'text-red-400', check: (c) => c.quizzesCompleted >= 1 },
+            { id: 'streak_5', title: '5-Streak', desc: 'Reach a 5-question answer streak.', icon: 'fa-fire', color: 'text-amber-400', check: (c) => c.bestStreak >= 5 },
+            { id: 'century', title: 'Century Club', desc: 'Earn 100+ total points.', icon: 'fa-star', color: 'text-yellow-400', check: (c) => c.points >= 100 },
+            { id: 'flight_carry', title: 'Flight Carry', desc: 'Earn 500+ total points for your Flight.', icon: 'fa-shield-halved', color: 'text-red-400', check: (c) => c.points >= 500 },
+            { id: 'sharpshooter', title: 'Standards Master', desc: 'Maintain 80%+ overall accuracy (min 5 Qs).', icon: 'fa-crosshairs', color: 'text-emerald-400', check: (c) => c.totalAnswered >= 5 && (c.totalCorrect / c.totalAnswered) >= 0.8 },
+            { id: 'veteran', title: 'Sortie Veteran', desc: 'Complete 5 Challenge Arena quizzes.', icon: 'fa-medal', color: 'text-purple-400', check: (c) => c.quizzesCompleted >= 5 }
+        ];
+
+        const DEFAULT_CADETS = [
+            { callsign: 'Viper', flight: 'Alpha', points: 420, streak: 4, bestStreak: 6, totalAnswered: 15, totalCorrect: 13, quizzesCompleted: 3 },
+            { callsign: 'Nova', flight: 'Bravo', points: 380, streak: 2, bestStreak: 5, totalAnswered: 15, totalCorrect: 12, quizzesCompleted: 3 },
+            { callsign: 'Apex', flight: 'Charlie', points: 310, streak: 3, bestStreak: 3, totalAnswered: 10, totalCorrect: 9, quizzesCompleted: 2 },
+            { callsign: 'Falcon', flight: 'Delta', points: 270, streak: 1, bestStreak: 4, totalAnswered: 10, totalCorrect: 8, quizzesCompleted: 2 },
+            { callsign: 'Blaze', flight: 'Alpha', points: 190, streak: 0, bestStreak: 2, totalAnswered: 5, totalCorrect: 4, quizzesCompleted: 1 }
+        ];
+
+        const DEFAULT_STUDY_LINKS = [
+            { title: 'AFROTC Warrior Knowledge 2026', category: 'Warrior Knowledge', url: 'https://quizlet.com/1127836562/afrotc-warrior-knowledge-2026-flash-cards/' },
+            { title: 'AF Enlisted/Officer & Cadet Ranks', category: 'Ranks & Insignia', url: 'https://quizlet.com/610600806/air-force-enlistedofficer-rank-structure-afrotc-cadet-rank-structure-flash-cards/' },
+            { title: 'AFROTC Cadet Ranks', category: 'Cadet Ranks', url: 'https://quizlet.com/289876361/afrotc-cadet-ranks-flash-cards/' }
+        ];
+
+        function getCurrentSemesterId() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth(); // 0 = Jan, 7 = Aug
+            return month >= 7 ? `Fall ${year}` : `Spring ${year}`;
+        }
+
+        let currentLeaderboardView = 'individual';
+        let quizState = {
+            pool: [],
+            currentIndex: 0,
+            score: 0,
+            pointsEarned: 0,
+            timer: 15,
+            interval: null,
+            answered: false,
+            isPractice: false
+        };
+
+        let appState = {
+            semesterId: getCurrentSemesterId(),
+            currentUser: null, // { role: 'cadet', callsign: string, flight?: string }
+            cadets: [...DEFAULT_CADETS],
+            questions: [...DEFAULT_QUESTIONS],
+            studyLinks: [...DEFAULT_STUDY_LINKS]
+        };
+
+        function normalizeFlightName(name) {
+            if (!name) return 'Unassigned';
+            const cleaned = name.trim().replace(/\s+flight$/i, '').replace(/\s+/g, ' ');
+            if (!cleaned) return 'Unassigned';
+            return cleaned.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+        }
+
+        function getActiveFlights() {
+            const set = new Set(appState.cadets.map(c => normalizeFlightName(c.flight)));
+            return Array.from(set).sort();
+        }
+
+        // ==========================================
+        // 2. TAB NAVIGATION
+        // ==========================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-red-600', 'text-white');
+                    btn.classList.remove('text-slate-400', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-red-600', 'text-white');
+                    btn.classList.add('text-slate-400', 'hover:text-white');
+                }
+            });
+        }
+
+        // ==========================================
+        // 3. PERSISTENCE & TOASTS
+        // ==========================================
+        function loadState() {
+            try {
+                const currentSemester = getCurrentSemesterId();
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.questions)) {
+                        const existingTexts = new Set(parsed.questions.map(q => q.question));
+                        const newDefaults = DEFAULT_QUESTIONS.filter(q => !existingTexts.has(q.question));
+                        appState.questions = [...parsed.questions, ...newDefaults];
+                    }
+                    if (Array.isArray(parsed.studyLinks) && parsed.studyLinks.length > 0) {
+                        appState.studyLinks = parsed.studyLinks;
+                    }
+                    if (parsed.semesterId && parsed.semesterId !== currentSemester) {
+                        appState.semesterId = currentSemester;
+                        appState.cadets = [];
+                        appState.currentUser = null;
+                        saveState();
+                        setTimeout(() => showToast(`New semester (${currentSemester}) — standings automatically reset!`, 'info'), 400);
+                    } else {
+                        appState.semesterId = parsed.semesterId || currentSemester;
+                        if (Array.isArray(parsed.cadets)) appState.cadets = parsed.cadets;
+                        if (parsed.currentUser) appState.currentUser = parsed.currentUser;
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to load state:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Failed to save state:', e);
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'bg-emerald-900/90 border-emerald-500/50 text-emerald-100',
+                error: 'bg-red-900/90 border-red-500/50 text-red-100',
+                info: 'bg-zinc-900/95 border-red-500/50 text-slate-100'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold shadow-xl backdrop-blur-md transition-all ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==========================================
+        // 4. AUTHENTICATION & IDENTITY
+        // ==========================================
+        function openAuthModal(allowClose = false) {
+            const modal = document.getElementById('auth-modal');
+            const closeBtn = document.getElementById('close-auth-btn');
+            if (modal) modal.classList.remove('hidden');
+            if (closeBtn) closeBtn.classList.toggle('hidden', !allowClose);
+            populateFlightSuggestions();
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function fillCallsign(name) {
+            const input = document.getElementById('input-callsign');
+            if (input) input.value = name;
+        }
+
+        function populateFlightSuggestions() {
+            const flights = getActiveFlights();
+            const datalist = document.getElementById('flight-datalist');
+            const quickPicks = document.getElementById('flight-quick-picks');
+            if (datalist) {
+                datalist.innerHTML = flights.map(f => `<option value="${f}">`).join('');
+            }
+            if (quickPicks) {
+                quickPicks.innerHTML = flights.map(f =>
+                    `<button type="button" onclick="document.getElementById('input-flight').value='${f}'" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">${f}</button>`
+                ).join('');
+            }
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const callsign = document.getElementById('input-callsign').value.trim();
+            if (!callsign) return;
+
+            const rawFlight = document.getElementById('input-flight').value;
+            const flight = normalizeFlightName(rawFlight);
+            let cadet = appState.cadets.find(c => c.callsign.toLowerCase() === callsign.toLowerCase());
+            if (!cadet) {
+                cadet = {
+                    callsign,
+                    flight,
+                    points: 0,
+                    streak: 0,
+                    bestStreak: 0,
+                    totalAnswered: 0,
+                    totalCorrect: 0,
+                    quizzesCompleted: 0
+                };
+                appState.cadets.push(cadet);
+            } else {
+                cadet.flight = flight;
+            }
+
+            appState.currentUser = { role: 'cadet', callsign: cadet.callsign, flight: cadet.flight };
+            saveState();
+            closeAuthModal();
+            renderAll();
+            switchTab('profile');
+            showToast(`Welcome, ${cadet.callsign} (${cadet.flight} Flight)!`, 'success');
+        }
+
+        // ==========================================
+        // 5. RENDERING VIEWS
+        // ==========================================
+        function getCurrentCadet() {
+            if (!appState.currentUser) return null;
+            return appState.cadets.find(c => c.callsign.toLowerCase() === appState.currentUser.callsign.toLowerCase()) || null;
+        }
+
+        function renderHeader() {
+            const badge = document.getElementById('header-user-badge');
+            if (!badge) return;
+            const cadet = getCurrentCadet();
+            if (!cadet) {
+                badge.innerHTML = `<span class="text-xs text-slate-400">Not Signed In</span>`;
+                return;
+            }
+            badge.innerHTML = `
+                <div class="w-6 h-6 rounded-md bg-red-600/30 border border-red-500/40 flex items-center justify-center text-xs font-bold text-red-300">
+                    ${cadet.callsign.charAt(0).toUpperCase()}
+                </div>
+                <div class="text-xs leading-tight">
+                    <span class="font-bold text-white">C/ ${cadet.callsign}</span>
+                    <span class="text-slate-400 ml-1">• ${cadet.points} pts</span>
+                </div>
+            `;
+        }
+
+        function renderProfile() {
+            const cadet = getCurrentCadet();
+            if (!cadet) return;
+
+            const avatar = document.getElementById('profile-avatar');
+            const callsign = document.getElementById('profile-callsign');
+            const flightBadge = document.getElementById('profile-flight-badge');
+            const tierEl = document.getElementById('profile-tier');
+            const xpText = document.getElementById('profile-xp-text');
+            const xpBar = document.getElementById('profile-xp-bar');
+            const pointsEl = document.getElementById('profile-points');
+            const streakEl = document.getElementById('profile-streak');
+            const accEl = document.getElementById('profile-accuracy');
+            const badgesGrid = document.getElementById('profile-badges-grid');
+
+            if (avatar) avatar.textContent = cadet.callsign.charAt(0).toUpperCase();
+            if (callsign) callsign.textContent = `C/ ${cadet.callsign}`;
+            if (flightBadge) flightBadge.textContent = `${cadet.flight} Flight`;
+
+            const tiers = [
+                { min: 0, name: 'Tier 1: Airman Basic', next: 100 },
+                { min: 100, name: 'Tier 2: Airman First Class', next: 250 },
+                { min: 250, name: 'Tier 3: Staff Sergeant', next: 500 },
+                { min: 500, name: 'Tier 4: Cadet Officer', next: 1000 },
+                { min: 1000, name: 'Tier 5: Wing Commander', next: 2000 }
+            ];
+            let currentTier = tiers[0];
+            for (const t of tiers) {
+                if (cadet.points >= t.min) currentTier = t;
+            }
+            if (tierEl) tierEl.textContent = currentTier.name;
+            if (xpText) xpText.textContent = `${cadet.points} / ${currentTier.next} PTS`;
+            if (xpBar) {
+                const pct = Math.min(100, Math.round((cadet.points / currentTier.next) * 100));
+                xpBar.style.width = `${pct}%`;
+            }
+
+            if (pointsEl) pointsEl.textContent = cadet.points;
+            if (streakEl) streakEl.textContent = `${cadet.streak} 🔥`;
+            const acc = cadet.totalAnswered > 0 ? Math.round((cadet.totalCorrect / cadet.totalAnswered) * 100) : 0;
+            if (accEl) accEl.textContent = `${acc}%`;
+
+            if (badgesGrid) {
+                const unlocked = ACHIEVEMENTS_LIST.filter(a => a.check(cadet));
+                if (unlocked.length === 0) {
+                    badgesGrid.innerHTML = `<p class="col-span-full text-xs text-slate-400">Complete a Challenge Arena sortie to unlock your first badge!</p>`;
+                } else {
+                    badgesGrid.innerHTML = unlocked.slice(0, 6).map(a => `
+                        <div class="p-3 rounded-xl bg-navy-950/80 border border-zinc-800 flex items-center gap-2.5">
+                            <i class="fa-solid ${a.icon} ${a.color} text-lg"></i>
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-white truncate">${a.title}</p>
+                                <p class="text-[10px] text-slate-400 truncate">${a.desc}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function setLeaderboardView(view) {
+            currentLeaderboardView = view;
+            const btnInd = document.getElementById('lb-btn-individual');
+            const btnFlt = document.getElementById('lb-btn-flight');
+            const viewInd = document.getElementById('lb-individual-view');
+            const viewFlt = document.getElementById('lb-flight-view');
+
+            if (view === 'individual') {
+                btnInd?.classList.add('bg-red-600', 'text-white');
+                btnInd?.classList.remove('text-slate-400');
+                btnFlt?.classList.remove('bg-red-600', 'text-white');
+                btnFlt?.classList.add('text-slate-400');
+                viewInd?.classList.remove('hidden');
+                viewFlt?.classList.add('hidden');
+            } else {
+                btnFlt?.classList.add('bg-red-600', 'text-white');
+                btnFlt?.classList.remove('text-slate-400');
+                btnInd?.classList.remove('bg-red-600', 'text-white');
+                btnInd?.classList.add('text-slate-400');
+                viewFlt?.classList.remove('hidden');
+                viewInd?.classList.add('hidden');
+            }
+        }
+
+        function renderLeaderboards() {
+            const tbody = document.getElementById('lb-individual-body');
+            if (tbody) {
+                const sorted = [...appState.cadets].sort((a, b) => b.points - a.points);
+                if (sorted.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-sm">No cadets signed in for ${appState.semesterId} yet.</td></tr>`;
+                } else {
+                    tbody.innerHTML = sorted.map((c, idx) => {
+                        const isMe = appState.currentUser && c.callsign.toLowerCase() === appState.currentUser.callsign.toLowerCase();
+                        return `
+                            <tr class="${isMe ? 'bg-red-600/15' : 'hover:bg-zinc-800/40'} transition-colors">
+                                <td class="py-3.5 px-4 font-bold ${idx < 3 ? 'text-amber-400' : 'text-slate-400'}">#${idx + 1}</td>
+                                <td class="py-3.5 px-4 font-bold text-white">C/ ${c.callsign} ${isMe ? '<span class="text-[10px] ml-1 px-1.5 py-0.5 rounded bg-red-500/20 text-red-300">YOU</span>' : ''}</td>
+                                <td class="py-3.5 px-4 text-slate-300">${c.flight}</td>
+                                <td class="py-3.5 px-4 text-center text-amber-400 font-semibold">${c.streak} 🔥</td>
+                                <td class="py-3.5 px-4 text-right font-black text-white">${c.points}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const flightView = document.getElementById('lb-flight-view');
+            if (flightView) {
+                const flightTotals = {};
+                appState.cadets.forEach(c => {
+                    const f = normalizeFlightName(c.flight);
+                    if (!flightTotals[f]) flightTotals[f] = { name: f, points: 0, members: 0 };
+                    flightTotals[f].points += c.points;
+                    flightTotals[f].members += 1;
+                });
+                const sortedFlights = Object.values(flightTotals).sort((a, b) => b.points - a.points);
+                if (sortedFlights.length === 0) {
+                    flightView.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-slate-400 text-sm">No flight standings yet.</div>`;
+                } else {
+                    flightView.innerHTML = sortedFlights.map((f, idx) => `
+                        <div class="glass-panel rounded-2xl p-5 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/30 flex items-center justify-center font-black text-red-400">
+                                    #${idx + 1}
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-white">${f.name} Flight</h3>
+                                    <p class="text-xs text-slate-400">${f.members} Cadet${f.members === 1 ? '' : 's'}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xl font-black text-white">${f.points}</p>
+                                <p class="text-[10px] uppercase tracking-wider text-slate-400">Total Pts</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function renderAchievements() {
+            const grid = document.getElementById('achievements-grid');
+            if (!grid) return;
+            const cadet = getCurrentCadet();
+            grid.innerHTML = ACHIEVEMENTS_LIST.map(a => {
+                const unlocked = cadet ? a.check(cadet) : false;
+                return `
+                    <div class="glass-panel rounded-2xl p-5 border ${unlocked ? 'border-emerald-500/40 bg-emerald-950/10' : 'border-zinc-800 opacity-60'} flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-navy-950 border border-zinc-800 flex items-center justify-center text-xl ${unlocked ? a.color : 'text-slate-500'}">
+                            <i class="fa-solid ${a.icon}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-sm font-bold text-white">${a.title}</h3>
+                                ${unlocked ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Unlocked</span>' : '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-800 text-slate-400">Locked</span>'}
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">${a.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderProfile();
+            renderLeaderboards();
+            renderAchievements();
+            renderStudyLinks();
+            renderRanksReference();
+            updateArenaCategories();
+            updateQuestionCount();
+        }
+
+        function switchStudySection(sec) {
+            document.querySelectorAll('.study-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('study-sec-' + sec);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.study-sub-btn').forEach(btn => {
+                if (btn.dataset.study === sec) {
+                    btn.classList.add('bg-red-600', 'text-white');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-red-600', 'text-white');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+        }
+
+        function renderRanksReference() {
+            const container = document.getElementById('ranks-reference-container');
+            if (!container) return;
+
+            const makeChevron = (stripes, star = true) => {
+                let paths = '';
+                for (let i = 0; i < stripes; i++) {
+                    const y = 14 + i * 7;
+                    paths += `<polyline points="18,${y} 50,${y+10} 82,${y}" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+                }
+                const starSvg = star ? `<circle cx="50" cy="24" r="4" fill="#e2e8f0"/>` : '';
+                return `<svg viewBox="0 0 100 75" class="w-20 h-16 rounded-lg bg-navy-950 border border-zinc-700 p-1">${paths}${starSvg}</svg>`;
+            };
+
+            const cadetRanks = [
+                { title: 'C/4C', sub: '1 thin stripe', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="31" width="80" height="8" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'C/3C', sub: '2 thin stripes', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="23" width="80" height="8" rx="2" fill="#cbd5e1"/><rect x="20" y="39" width="80" height="8" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'C/2d Lt', sub: '1 thick stripe', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="26" width="80" height="18" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'C/1st Lt', sub: '1 thick, 1 thin', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="18" width="80" height="18" rx="2" fill="#cbd5e1"/><rect x="20" y="44" width="80" height="8" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'C/Capt', sub: '2 thick stripes', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="13" width="80" height="18" rx="2" fill="#cbd5e1"/><rect x="20" y="39" width="80" height="18" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'C/Maj', sub: '1 thick, 1 thin, 1 thick', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="8" width="80" height="15" rx="2" fill="#cbd5e1"/><rect x="20" y="31" width="80" height="7" rx="2" fill="#cbd5e1"/><rect x="20" y="46" width="80" height="15" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'C/Lt Col', sub: '3 thick stripes', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="8" width="80" height="14" rx="2" fill="#cbd5e1"/><rect x="20" y="28" width="80" height="14" rx="2" fill="#cbd5e1"/><rect x="20" y="48" width="80" height="14" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'C/Col', sub: '4 thick stripes', svg: `<svg viewBox="0 0 120 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="20" y="6" width="80" height="11" rx="2" fill="#cbd5e1"/><rect x="20" y="21" width="80" height="11" rx="2" fill="#cbd5e1"/><rect x="20" y="36" width="80" height="11" rx="2" fill="#cbd5e1"/><rect x="20" y="51" width="80" height="11" rx="2" fill="#cbd5e1"/></svg>` }
+            ];
+
+            const officerRanks = [
+                { title: 'O-1 • 2d Lt', sub: '1 Gold Bar', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="40" y="12" width="20" height="46" rx="2" fill="#fbbf24"/></svg>` },
+                { title: 'O-2 • 1st Lt', sub: '1 Silver Bar', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="40" y="12" width="20" height="46" rx="2" fill="#cbd5e1"/></svg>` },
+                { title: 'O-3 • Capt', sub: '2 Silver Bars', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><rect x="26" y="12" width="16" height="46" rx="2" fill="#cbd5e1"/><rect x="58" y="12" width="16" height="46" rx="2" fill="#cbd5e1"/><line x1="42" y1="24" x2="58" y2="24" stroke="#cbd5e1" stroke-width="3"/><line x1="42" y1="46" x2="58" y2="46" stroke="#cbd5e1" stroke-width="3"/></svg>` },
+                { title: 'O-4 • Maj', sub: 'Gold Oak Leaf', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><path d="M50 12 C62 22, 68 38, 50 56 C32 38, 38 22, 50 12 Z" fill="#fbbf24"/></svg>` },
+                { title: 'O-5 • Lt Col', sub: 'Silver Oak Leaf', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><path d="M50 12 C62 22, 68 38, 50 56 C32 38, 38 22, 50 12 Z" fill="#cbd5e1"/></svg>` },
+                { title: 'O-6 • Col', sub: 'Silver Eagle', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><path d="M18 32 L50 20 L82 32 L64 46 L50 38 L36 46 Z" fill="#cbd5e1"/><circle cx="50" cy="22" r="5" fill="#cbd5e1"/></svg>` },
+                { title: 'O-7 • Brig Gen', sub: '1 Silver Star', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><polygon points="50,15 55,30 70,30 58,39 62,54 50,45 38,54 42,39 30,30 45,30" fill="#cbd5e1"/></svg>` },
+                { title: 'O-8 • Maj Gen', sub: '2 Silver Stars', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><text x="50" y="42" text-anchor="middle" fill="#cbd5e1" font-size="22" font-weight="bold">★ ★</text></svg>` },
+                { title: 'O-9 • Lt Gen', sub: '3 Silver Stars', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><text x="50" y="42" text-anchor="middle" fill="#cbd5e1" font-size="18" font-weight="bold">★ ★ ★</text></svg>` },
+                { title: 'O-10 • Gen', sub: '4 Silver Stars', svg: `<svg viewBox="0 0 100 70" class="w-20 h-14 rounded-lg bg-navy-950 border border-zinc-700 p-1"><text x="50" y="42" text-anchor="middle" fill="#cbd5e1" font-size="15" font-weight="bold">★★★★</text></svg>` }
+            ];
+
+            const afEnlisted = [
+                { title: 'E-1 • AB', sub: 'No Insignia', svg: makeChevron(0, false) },
+                { title: 'E-2 • Amn', sub: '1 Stripe', svg: makeChevron(1, true) },
+                { title: 'E-3 • A1C', sub: '2 Stripes', svg: makeChevron(2, true) },
+                { title: 'E-4 • SrA', sub: '3 Stripes', svg: makeChevron(3, true) },
+                { title: 'E-5 • SSgt', sub: '4 Stripes', svg: makeChevron(4, true) },
+                { title: 'E-6 • TSgt', sub: '5 Stripes', svg: makeChevron(5, true) },
+                { title: 'E-7 • MSgt', sub: '6 Stripes', svg: makeChevron(6, true) },
+                { title: 'E-8 • SMSgt', sub: '7 Stripes', svg: makeChevron(7, true) },
+                { title: 'E-9 • CMSgt', sub: '8 Stripes', svg: makeChevron(8, true) }
+            ];
+
+            const sfEnlisted = [
+                { title: 'E-1 • Spc1', sub: 'Specialist 1', svg: makeChevron(1, false) },
+                { title: 'E-2 • Spc2', sub: 'Specialist 2', svg: makeChevron(2, false) },
+                { title: 'E-3 • Spc3', sub: 'Specialist 3', svg: makeChevron(3, false) },
+                { title: 'E-4 • Spc4', sub: 'Specialist 4', svg: makeChevron(4, false) },
+                { title: 'E-5 • Sgt', sub: 'Sergeant', svg: makeChevron(4, true) },
+                { title: 'E-6 • TSgt', sub: 'Technical Sgt', svg: makeChevron(5, true) },
+                { title: 'E-7 • MSgt', sub: 'Master Sgt', svg: makeChevron(6, true) },
+                { title: 'E-8 • SMSgt', sub: 'Senior Master Sgt', svg: makeChevron(7, true) },
+                { title: 'E-9 • CMSgt', sub: 'Chief Master Sgt', svg: makeChevron(8, true) }
+            ];
+
+            const renderGroup = (heading, items) => `
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-extrabold text-white">${heading}</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                        ${items.map(r => `
+                            <div class="p-3 rounded-xl bg-navy-950/80 border border-zinc-800 flex flex-col items-center text-center gap-2">
+                                ${r.svg}
+                                <div>
+                                    <p class="text-xs font-bold text-white">${r.title}</p>
+                                    <p class="text-[10px] text-slate-400">${r.sub}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML =
+                renderGroup('AFROTC Cadet Ranks', cadetRanks) +
+                renderGroup('Air Force & Space Force Officer Ranks (O-1 to O-10)', officerRanks) +
+                renderGroup('Air Force Enlisted Ranks (E-1 to E-9)', afEnlisted) +
+                renderGroup('Space Force Enlisted Ranks (E-1 to E-9)', sfEnlisted);
+        }
+
+        function updateQuestionCount() {
+            const badge = document.getElementById('arena-question-count');
+            if (badge) badge.textContent = `${appState.questions.length} Questions Loaded`;
+        }
+
+        function updateArenaCategories() {
+            const select = document.getElementById('arena-category');
+            if (!select) return;
+            const currentVal = select.value;
+            const builtIn = [
+                'All',
+                'Warrior Knowledge',
+                'Cadet Ranks',
+                'Ranks & Insignia',
+                'Drill & Marching',
+                'DAFI 36-2903',
+                'Space Force'
+            ];
+            const customCats = [...new Set(appState.questions.map(q => q.category))].filter(c => !builtIn.includes(c));
+            select.innerHTML = `
+                <option value="All">All Domains (Mixed Sortie)</option>
+                <option value="Warrior Knowledge">AFROTC Warrior Knowledge</option>
+                <option value="Cadet Ranks">Cadet Ranks</option>
+                <option value="Ranks & Insignia">Air Force & Space Force Ranks</option>
+                <option value="Drill & Marching">Drill & Marching</option>
+                <option value="DAFI 36-2903">DAFI 36-2903 Uniform Standards</option>
+                <option value="Space Force">U.S. Space Force Fundamentals</option>
+                ${customCats.map(c => `<option value="${c}">Deck: ${c}</option>`).join('')}
+            `;
+            if ([...select.options].some(o => o.value === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function openImportModal() {
+            const modal = document.getElementById('import-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeImportModal() {
+            const modal = document.getElementById('import-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function handleImportDeck(e) {
+            e.preventDefault();
+            const title = document.getElementById('link-title').value.trim();
+            const url = document.getElementById('link-url').value.trim();
+            const tag = document.getElementById('link-tag').value.trim();
+            if (!title || !url) return;
+
+            appState.studyLinks.unshift({ title, url, category: tag || 'Quizlet Deck' });
+            saveState();
+            renderAll();
+            document.getElementById('link-title').value = '';
+            document.getElementById('link-url').value = '';
+            document.getElementById('link-tag').value = '';
+            closeImportModal();
+            showToast(`Saved "${title}" to Study Decks!`, 'success');
+        }
+
+        function playCustomDeck(deckTitle) {
+            switchTab('arena');
+            const select = document.getElementById('arena-category');
+            if (select) {
+                select.value = deckTitle;
+                startQuiz();
+            }
+        }
+
+        function renderStudyLinks() {
+            const container = document.getElementById('quizlet-links-list');
+            if (!container) return;
+            container.innerHTML = appState.studyLinks.map(link => {
+                const hasQuestions = appState.questions.some(q => q.category === link.title);
+                return `
+                    <div class="p-4 rounded-xl bg-navy-950/80 border border-zinc-800 flex flex-col justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-white truncate">${link.title}</p>
+                            <p class="text-xs text-slate-400 truncate">${link.category}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${hasQuestions ? `
+                                <button onclick="playCustomDeck('${link.title.replace(/'/g, "\\'")}')" class="flex-1 py-2 px-3 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-all">
+                                    <i class="fa-solid fa-play mr-1"></i> Play in Arena
+                                </button>
+                            ` : ''}
+                            ${link.url ? `
+                                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-slate-200 text-xs font-semibold transition-all">
+                                    Quizlet <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                                </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 6. SEMESTER RESET
+        // ==========================================
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmSemesterReset() {
+            appState.cadets = [];
+            appState.currentUser = null;
+            appState.semesterId = getCurrentSemesterId();
+            saveState();
+            closeResetModal();
+            renderAll();
+            openAuthModal(false);
+            showToast('Semester standings reset! Ready for new sign-ins.', 'success');
+        }
+
+        // ==========================================
+        // 7. CHALLENGE ARENA (QUIZ ENGINE)
+        // ==========================================
+        const OFFICIAL_CATEGORIES = [
+            'All',
+            'Warrior Knowledge',
+            'Cadet Ranks',
+            'Ranks & Insignia',
+            'Drill & Marching',
+            'DAFI 36-2903',
+            'Space Force'
+        ];
+
+        function startQuiz() {
+            const cat = document.getElementById('arena-category').value;
+            let pool = cat === 'All'
+                ? [...appState.questions]
+                : appState.questions.filter(q => q.category === cat);
+
+            if (pool.length === 0) {
+                showToast('No questions found in this category yet. Try "All Domains" or import a Quizlet deck!', 'error');
+                return;
+            }
+
+            pool = pool.sort(() => Math.random() - 0.5).slice(0, 5);
+            quizState = {
+                pool,
+                currentIndex: 0,
+                score: 0,
+                pointsEarned: 0,
+                timer: 15,
+                interval: null,
+                answered: false,
+                isPractice: !OFFICIAL_CATEGORIES.includes(cat)
+            };
+
+            document.getElementById('arena-setup').classList.add('hidden');
+            document.getElementById('arena-summary').classList.add('hidden');
+            document.getElementById('arena-active').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            clearInterval(quizState.interval);
+            quizState.answered = false;
+            quizState.timer = 15;
+
+            const q = quizState.pool[quizState.currentIndex];
+            const cadet = getCurrentCadet();
+            const streak = cadet ? cadet.streak : 0;
+            const multiplier = streak >= 5 ? 2 : streak >= 3 ? 1.5 : 1;
+
+            document.getElementById('quiz-progress-text').textContent = `Question ${quizState.currentIndex + 1} of ${quizState.pool.length}`;
+            document.getElementById('quiz-multiplier').textContent = `${multiplier}x Multiplier`;
+            document.getElementById('quiz-category-badge').textContent = q.category;
+
+            const imgContainer = document.getElementById('quiz-image-container');
+            if (q.imageSvg) {
+                imgContainer.innerHTML = q.imageSvg;
+                imgContainer.classList.remove('hidden');
+            } else {
+                imgContainer.innerHTML = '';
+                imgContainer.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-question-text').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" class="quiz-opt-btn w-full text-left p-4 rounded-xl bg-navy-950/80 hover:bg-zinc-800 border border-zinc-700 text-sm font-medium text-slate-200 transition-all">
+                    <span class="inline-block w-6 font-bold text-red-400">${String.fromCharCode(65 + idx)}.</span> ${opt}
+                </button>
+            `).join('');
+
+            updateTimerUI();
+            quizState.interval = setInterval(() => {
+                quizState.timer -= 1;
+                updateTimerUI();
+                if (quizState.timer <= 0) {
+                    clearInterval(quizState.interval);
+                    selectAnswer(-1); // Time out
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            document.getElementById('quiz-timer-text').textContent = `${quizState.timer}s`;
+            const bar = document.getElementById('quiz-timer-bar');
+            bar.style.width = `${(quizState.timer / 15) * 100}%`;
+            bar.className = `h-full timer-bar ${quizState.timer <= 5 ? 'bg-amber-500' : 'bg-red-500'}`;
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            clearInterval(quizState.interval);
+
+            const q = quizState.pool[quizState.currentIndex];
+            const isCorrect = selectedIdx === q.correct;
+            const cadet = getCurrentCadet();
+
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.classList.add('bg-emerald-900/50', 'border-emerald-500', 'text-emerald-200');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.add('bg-red-900/50', 'border-red-500', 'text-red-200');
+                }
+            });
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-900/30', 'border-emerald-500/40', 'text-emerald-200', 'bg-red-900/30', 'border-red-500/40', 'text-red-200');
+
+            if (isCorrect) {
+                quizState.score += 1;
+                if (quizState.isPractice) {
+                    feedback.classList.add('bg-emerald-900/30', 'border-emerald-500/40', 'text-emerald-200');
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i><strong>Correct!</strong> (Practice Mode — 0 pts)`;
+                } else {
+                    const streak = cadet ? cadet.streak : 0;
+                    const multiplier = streak >= 5 ? 2 : streak >= 3 ? 1.5 : 1;
+                    const pts = Math.round((20 + quizState.timer * 2) * multiplier);
+                    quizState.pointsEarned += pts;
+
+                    if (cadet) {
+                        cadet.points += pts;
+                        cadet.streak += 1;
+                        cadet.bestStreak = Math.max(cadet.bestStreak, cadet.streak);
+                        cadet.totalAnswered += 1;
+                        cadet.totalCorrect += 1;
+                    }
+
+                    feedback.classList.add('bg-emerald-900/30', 'border-emerald-500/40', 'text-emerald-200');
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i><strong>Correct!</strong> +${pts} pts earned.`;
+                }
+            } else {
+                if (cadet && !quizState.isPractice) {
+                    cadet.streak = 0;
+                    cadet.totalAnswered += 1;
+                }
+                feedback.classList.add('bg-red-900/30', 'border-red-500/40', 'text-red-200');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i><strong>${selectedIdx === -1 ? 'Time Up!' : 'Incorrect.'}</strong> Correct answer: ${q.options[q.correct]}`;
+            }
+
+            if (!quizState.isPractice) {
+                saveState();
+                renderHeader();
+            }
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            quizState.currentIndex += 1;
+            if (quizState.currentIndex < quizState.pool.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            const cadet = getCurrentCadet();
+            if (cadet && !quizState.isPractice) {
+                cadet.quizzesCompleted += 1;
+                saveState();
+            }
+
+            document.getElementById('arena-active').classList.add('hidden');
+            document.getElementById('arena-summary').classList.remove('hidden');
+
+            document.getElementById('summary-score').textContent = `${quizState.score}/${quizState.pool.length}`;
+            document.getElementById('summary-points').textContent = quizState.isPractice ? 'Practice' : `+${quizState.pointsEarned}`;
+            document.getElementById('summary-flight').textContent = quizState.isPractice ? '+0' : `+${quizState.pointsEarned}`;
+            document.getElementById('summary-subtitle').textContent = quizState.isPractice
+                ? 'Practice deck complete! (No leaderboard points awarded)'
+                : cadet
+                    ? `Great work, ${cadet.callsign} (${cadet.flight} Flight)!`
+                    : 'Sortie complete!';
+
+            renderAll();
+        }
+
+        function resetArena() {
+            document.getElementById('arena-summary').classList.add('hidden');
+            document.getElementById('arena-active').classList.add('hidden');
+            document.getElementById('arena-setup').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 8. INITIALIZATION
+        // ==========================================
+        window.onload = function () {
+            loadState();
+            if (!appState.currentUser) {
+                openAuthModal(false);
+            }
+            renderAll();
+            switchTab('profile');
+        };
+    </script>
 </body>
 </html>
