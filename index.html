@@ -1111,30 +1111,30 @@ RECOMMENDATION: Approve flight pairings.</pre>
                     </div>
                 </div>
 
-                <!-- First Week Packing List -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Interactive First-Week & Uniform Inspection Checklists -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="glass-panel rounded-2xl p-6 space-y-3 text-xs">
-                        <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-person-running text-red-400 mr-2"></i>First Week Packing List: PT (Before Issue)</h3>
-                        <ul class="space-y-2 text-slate-300 list-disc pl-4">
-                            <li>Light gray t-shirt – <strong>No logo</strong> (2)</li>
-                            <li>Black athletic shorts – Small logo allowed, no shorter than mid-thigh (2 pair)</li>
-                            <li>Athletic undergarments (white, black, or navy only)</li>
-                            <li>Athletic training shoes (running/walking/cross training)</li>
-                            <li>White or black athletic socks (<strong>no logo</strong>)</li>
-                            <li>Filled water bottle &amp; white hand towel (approx. 24" x 14")</li>
-                        </ul>
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-person-running text-red-400 mr-2"></i>First-Week PT Gear</h3>
+                            <button onclick="resetHandbookChecklist('pt')" class="text-[10px] font-bold text-slate-400 hover:text-white">Reset</button>
+                        </div>
+                        <div id="hb-check-pt" class="space-y-1.5"></div>
                     </div>
 
                     <div class="glass-panel rounded-2xl p-6 space-y-3 text-xs">
-                        <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-shirt text-amber-400 mr-2"></i>First Week Packing List: Class &amp; LLAB</h3>
-                        <ul class="space-y-2 text-slate-300 list-disc pl-4">
-                            <li>Khakis (no cargo pockets) or tan dress slacks</li>
-                            <li>Conservative brown or black belt</li>
-                            <li>White polo or red Det polo shirt (tucked in)</li>
-                            <li>Business casual shoes (<strong>athletic shoes not permitted</strong>)</li>
-                            <li>Backpack: Solid black allowed with any uniform (required for Blues); OCP, solid Tan, or Coyote Brown allowed with OCPs (logo &lt; 2" square)</li>
-                            <li>Pens/pencils, notebook, and pocket-sized notebook for LLAB</li>
-                        </ul>
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-shirt text-amber-400 mr-2"></i>Class &amp; LLAB Packing</h3>
+                            <button onclick="resetHandbookChecklist('llab')" class="text-[10px] font-bold text-slate-400 hover:text-white">Reset</button>
+                        </div>
+                        <div id="hb-check-llab" class="space-y-1.5"></div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 space-y-3 text-xs border border-emerald-500/30">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-user-check text-emerald-400 mr-2"></i>LLAB Uniform Inspection</h3>
+                            <button onclick="resetHandbookChecklist('inspect')" class="text-[10px] font-bold text-slate-400 hover:text-white">Reset</button>
+                        </div>
+                        <div id="hb-check-inspect" class="space-y-1.5"></div>
                     </div>
                 </div>
             </div>
@@ -1292,6 +1292,50 @@ Email: myEmail@valdosta.edu</pre>
 
             <!-- HSUB 6: PFRA SCORING CHARTS (< 25 YEARS) -->
             <div id="hsub-pfa" class="hsub-panel hidden space-y-6 text-xs">
+                <!-- Interactive PFRA Score Calculator -->
+                <div class="glass-panel rounded-2xl p-6 border border-amber-500/30 space-y-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Under-25 Cadet Estimator</span>
+                            <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-calculator text-amber-400 mr-2"></i>Interactive PFRA Score Calculator</h3>
+                        </div>
+                        <span class="text-[11px] text-slate-400">2-Mile Run • 2-Min Hand-Release Push-ups • 1-Min Sit-ups • WHtR</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Sex Category</label>
+                            <select id="pfra-sex" onchange="calculatePfraScore()" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-white">
+                                <option value="male">Male (&lt; 25)</option>
+                                <option value="female">Female (&lt; 25)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">2-Mile Run (MM:SS)</label>
+                            <input type="text" id="pfra-run" value="15:00" oninput="calculatePfraScore()" placeholder="15:00" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-white font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">2-Min HR Push-ups</label>
+                            <input type="number" id="pfra-push" value="40" min="0" max="120" oninput="calculatePfraScore()" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-white font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">1-Min Sit-ups</label>
+                            <input type="number" id="pfra-sit" value="48" min="0" max="100" oninput="calculatePfraScore()" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-white font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Waist / Height (in)</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <input type="number" id="pfra-waist" value="32" step="0.5" min="20" max="60" oninput="calculatePfraScore()" title="Waist (inches)" class="w-full px-2.5 py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-white font-mono">
+                                <input type="number" id="pfra-height" value="68" step="0.5" min="48" max="86" oninput="calculatePfraScore()" title="Height (inches)" class="w-full px-2.5 py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-white font-mono">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pfra-result-banner" class="p-4 rounded-xl bg-navy-950/90 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
                 <div class="glass-panel rounded-2xl p-6 space-y-3">
                     <div class="flex items-center justify-between flex-wrap gap-2">
                         <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-heart-pulse text-red-400 mr-2"></i>Physical Fitness Readiness Assessment (PFRA) Standards</h3>
@@ -1466,12 +1510,51 @@ Email: myEmail@valdosta.edu</pre>
         <section id="tab-quizlets" class="tab-section hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-extrabold text-white">Det 172 Study Decks & Quizlets</h2>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Curated flashcard decks for Warrior Knowledge, Ranks, and Field Training prep.</p>
+                    <h2 class="text-2xl font-extrabold text-white">Det 172 Study Decks &amp; Interactive Flashcards</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Flip through all 99 built-in questions untimed or launch external Quizlet decks.</p>
                 </div>
                 <button onclick="openAddQuizletModal()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition self-start sm:self-auto">
                     <i class="fa-solid fa-plus mr-1.5"></i>Add Quizlet Link
                 </button>
+            </div>
+
+            <!-- Interactive Built-In Flashcard Flip Deck -->
+            <div class="glass-panel rounded-2xl p-6 border border-red-600/30 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-red-400">Untimed Active Recall</span>
+                        <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-clone text-red-400 mr-2"></i>Built-In Flashcard Flip Mode</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="flashcard-category-select" onchange="initFlashcards()" class="px-3 py-2 rounded-xl bg-navy-950 border border-zinc-700 text-white text-xs font-semibold">
+                            <option value="All">All Categories (99 Cards)</option>
+                            <option value="Warrior Knowledge">Warrior Knowledge</option>
+                            <option value="DAFI 36-2903">DAFI 36-2903</option>
+                            <option value="Ranks & Insignia">Ranks &amp; Insignia</option>
+                            <option value="Drill & Marching">Drill &amp; Marching</option>
+                            <option value="Space Force">Space Force</option>
+                        </select>
+                        <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl bg-navy-950 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-slate-200 transition">
+                            <i class="fa-solid fa-shuffle mr-1"></i>Shuffle
+                        </button>
+                    </div>
+                </div>
+
+                <div onclick="flipFlashcard()" id="flashcard-box" class="cursor-pointer min-h-[190px] p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-navy-950 to-zinc-900 border border-zinc-700 hover:border-red-500/50 flex flex-col items-center justify-center text-center transition select-none">
+                    <span id="flashcard-side-badge" class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-red-600/20 text-red-300 border border-red-600/30 mb-3">QUESTION • TAP TO FLIP</span>
+                    <p id="flashcard-text" class="text-base sm:text-xl font-extrabold text-white max-w-2xl leading-snug">Loading flashcard...</p>
+                    <span id="flashcard-hint" class="text-[11px] text-slate-500 mt-4"><i class="fa-solid fa-hand-pointer mr-1"></i>Click card to reveal answer</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-navy-950 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-slate-200 transition">
+                        ← Previous
+                    </button>
+                    <span id="flashcard-counter" class="text-xs font-bold text-slate-400">Card 1 of 99</span>
+                    <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-bold text-white transition">
+                        Next →
+                    </button>
+                </div>
             </div>
 
             <div id="quizlet-links-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2017,9 +2100,216 @@ Email: myEmail@valdosta.edu</pre>
             const oGrid = document.getElementById('officer-ranks-grid');
             const eGrid = document.getElementById('enlisted-ranks-grid');
             const sfGrid = document.getElementById('ussf-enlisted-ranks-grid');
+
             if (oGrid) oGrid.innerHTML = officers.map(r => renderRankCard(r, 'text-amber-400', `<span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-700 text-xs font-bold text-amber-300">${r.grade}</span>`)).join('');
             if (eGrid) eGrid.innerHTML = usafEnlisted.map(r => renderRankCard(r, 'text-red-400', makeUsafChevronSvg(r.down, r.up))).join('');
             if (sfGrid) sfGrid.innerHTML = ussfEnlisted.map(r => renderRankCard(r, 'text-indigo-400', makeUssfChevronSvg(r.bars, r.delta, r.rockers))).join('');
+        }
+
+        // ==========================================
+        // HANDBOOK CHECKLISTS, PFRA CALC & FLASHCARDS
+        // ==========================================
+        const HANDBOOK_CHECKLIST_ITEMS = {
+            pt: [
+                'Light gray t-shirt – No logo (2)',
+                'Black athletic shorts – mid-thigh+ (2)',
+                'White/black/navy athletic undergarments',
+                'Athletic running/training shoes',
+                'White/black athletic socks (no logo)',
+                'Filled water bottle & 24"x14" white towel'
+            ],
+            llab: [
+                'Khakis (no cargo) or tan dress slacks',
+                'Conservative brown or black belt',
+                'White polo or red Det polo (tucked in)',
+                'Business casual shoes (no sneakers)',
+                'Authorized backpack (solid black for Blues)',
+                'Pens/pencils, notebook & pocket notebook'
+            ],
+            inspect: [
+                'Gigline straight (shirt, buckle, fly)',
+                'Fresh shave / hair within DAFI 36-2903 bulk',
+                'No loose strings ("Irish pennants")',
+                'Belt tip aligned & proper buckle shine',
+                'Correct nametape, rank & patch placement',
+                'Carry bags in left hand; right hand free to salute'
+            ]
+        };
+
+        function renderHandbookChecklists() {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem('det172_hb_checklists') || '{}');
+            } catch (e) {
+                saved = {};
+            }
+
+            Object.keys(HANDBOOK_CHECKLIST_ITEMS).forEach(key => {
+                const el = document.getElementById(`hb-check-${key}`);
+                if (!el) return;
+                const checkedList = saved[key] || [];
+                el.innerHTML = HANDBOOK_CHECKLIST_ITEMS[key].map((label, idx) => {
+                    const done = checkedList.includes(idx);
+                    return `
+                        <label class="flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition ${done ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200 line-through opacity-80' : 'bg-navy-950/80 border-zinc-800 text-slate-300 hover:border-red-500/40'}">
+                            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleHandbookCheck('${key}', ${idx})" class="mt-0.5 accent-red-600 rounded">
+                            <span>${label}</span>
+                        </label>
+                    `;
+                }).join('');
+            });
+        }
+
+        function toggleHandbookCheck(key, idx) {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem('det172_hb_checklists') || '{}');
+            } catch (e) {
+                saved = {};
+            }
+            const list = saved[key] || [];
+            saved[key] = list.includes(idx) ? list.filter(i => i !== idx) : [...list, idx];
+            localStorage.setItem('det172_hb_checklists', JSON.stringify(saved));
+            renderHandbookChecklists();
+        }
+
+        function resetHandbookChecklist(key) {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem('det172_hb_checklists') || '{}');
+            } catch (e) {
+                saved = {};
+            }
+            saved[key] = [];
+            localStorage.setItem('det172_hb_checklists', JSON.stringify(saved));
+            renderHandbookChecklists();
+            showToast('Checklist cleared.', 'info');
+        }
+
+        function calculatePfraScore() {
+            const banner = document.getElementById('pfra-result-banner');
+            if (!banner) return;
+
+            const sex = document.getElementById('pfra-sex').value;
+            const runStr = (document.getElementById('pfra-run').value || '').trim();
+            const push = parseInt(document.getElementById('pfra-push').value, 10) || 0;
+            const sit = parseInt(document.getElementById('pfra-sit').value, 10) || 0;
+            const waist = parseFloat(document.getElementById('pfra-waist').value) || 0;
+            const height = parseFloat(document.getElementById('pfra-height').value) || 1;
+
+            const parts = runStr.split(':');
+            const runSec = parts.length === 2 ? (parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10)) : 9999;
+
+            const std = sex === 'male'
+                ? { runMax: 805, runMin: 1185, pushMax: 52, pushMin: 27, sitMax: 58, sitMin: 33 }
+                : { runMax: 930, runMin: 1523, pushMax: 42, pushMin: 17, sitMax: 54, sitMin: 29 };
+
+            const passRun = runSec <= std.runMin;
+            const passPush = push >= std.pushMin;
+            const passSit = sit >= std.sitMin;
+
+            const runPts = !passRun ? 0 : (runSec <= std.runMax ? 50 : +(35 + 15 * ((std.runMin - runSec) / (std.runMin - std.runMax))).toFixed(1));
+            const pushPts = !passPush ? 0 : (push >= std.pushMax ? 15 : +(5 + 10 * ((push - std.pushMin) / (std.pushMax - std.pushMin))).toFixed(1));
+            const sitPts = !passSit ? 0 : (sit >= std.sitMax ? 15 : +(5 + 10 * ((sit - std.sitMin) / (std.sitMax - std.sitMin))).toFixed(1));
+
+            const whtr = waist / height;
+            let whtrPts = 20.0;
+            if (whtr > 0.49) {
+                whtrPts = Math.max(0, +(20 - (whtr - 0.49) * 150).toFixed(1));
+            }
+
+            const total = +(runPts + pushPts + sitPts + whtrPts).toFixed(1);
+            const allMinsMet = passRun && passPush && passSit;
+            let statusLabel = 'UNSATISFACTORY';
+            let statusColor = 'text-red-400';
+
+            if (!allMinsMet) {
+                statusLabel = 'COMPONENT MIN FAILED';
+            } else if (total >= 90) {
+                statusLabel = 'EXCELLENT';
+                statusColor = 'text-emerald-400';
+            } else if (total >= 75) {
+                statusLabel = 'SATISFACTORY';
+                statusColor = 'text-amber-400';
+            }
+
+            banner.innerHTML = `
+                <div class="flex flex-wrap gap-3 text-[11px] text-slate-300">
+                    <span>2-Mi Run: <strong class="${passRun ? 'text-white' : 'text-red-400'}">${runPts}/50</strong></span>
+                    <span>HR Push-ups: <strong class="${passPush ? 'text-white' : 'text-red-400'}">${pushPts}/15</strong></span>
+                    <span>Sit-ups: <strong class="${passSit ? 'text-white' : 'text-red-400'}">${sitPts}/15</strong></span>
+                    <span>WHtR (${whtr.toFixed(2)}): <strong class="text-white">${whtrPts}/20</strong></span>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs font-black uppercase tracking-wider ${statusColor} mr-2">${statusLabel}</span>
+                    <span class="text-xl font-black text-white">${total} <span class="text-xs font-normal text-slate-400">/ 100</span></span>
+                </div>
+            `;
+        }
+
+        let flashcardDeck = [];
+        let flashcardIdx = 0;
+        let flashcardFlipped = false;
+
+        function initFlashcards() {
+            const sel = document.getElementById('flashcard-category-select');
+            const cat = sel ? sel.value : 'All';
+            flashcardDeck = cat === 'All'
+                ? [...appState.questions]
+                : appState.questions.filter(q => q.category === cat);
+            if (flashcardDeck.length === 0) flashcardDeck = [...appState.questions];
+            flashcardIdx = 0;
+            flashcardFlipped = false;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            flashcardDeck.sort(() => Math.random() - 0.5);
+            flashcardIdx = 0;
+            flashcardFlipped = false;
+            renderFlashcard();
+            showToast('Flashcard deck shuffled!', 'info');
+        }
+
+        function flipFlashcard() {
+            flashcardFlipped = !flashcardFlipped;
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            if (flashcardDeck.length === 0) return;
+            flashcardIdx = (flashcardIdx + 1) % flashcardDeck.length;
+            flashcardFlipped = false;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            if (flashcardDeck.length === 0) return;
+            flashcardIdx = (flashcardIdx - 1 + flashcardDeck.length) % flashcardDeck.length;
+            flashcardFlipped = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const card = flashcardDeck[flashcardIdx];
+            const badge = document.getElementById('flashcard-side-badge');
+            const textEl = document.getElementById('flashcard-text');
+            const hintEl = document.getElementById('flashcard-hint');
+            const counterEl = document.getElementById('flashcard-counter');
+            if (!card || !textEl) return;
+
+            counterEl.textContent = `Card ${flashcardIdx + 1} of ${flashcardDeck.length} • ${card.category}`;
+            if (flashcardFlipped) {
+                badge.textContent = 'ANSWER • TAP TO FLIP BACK';
+                badge.className = 'text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3';
+                textEl.textContent = card.options[card.correct];
+                hintEl.innerHTML = `<i class="fa-solid fa-rotate-left mr-1"></i>Click card to view question`;
+            } else {
+                badge.textContent = 'QUESTION • TAP TO FLIP';
+                badge.className = 'text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-red-600/20 text-red-300 border border-red-600/30 mb-3';
+                textEl.textContent = card.question;
+                hintEl.innerHTML = `<i class="fa-solid fa-hand-pointer mr-1"></i>Click card to reveal answer`;
+            }
         }
 
         function openPrintableWorksheet(type) {
@@ -2658,6 +2948,9 @@ Email: myEmail@valdosta.edu</pre>
             loadState();
             renderRanksReference();
             renderDrillChecklist();
+            renderHandbookChecklists();
+            calculatePfraScore();
+            initFlashcards();
 
             const existingKeys = Object.keys(appState.cadets);
             if (appState.currentCallsign && appState.cadets[appState.currentCallsign]) {
