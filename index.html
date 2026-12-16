@@ -1580,9 +1580,15 @@ Email: myEmail@valdosta.edu</pre>
         <!-- TAB 6: LEADERBOARD                         -->
         <!-- ========================================== -->
         <section id="tab-leaderboard" class="tab-section hidden space-y-6">
-            <div>
-                <h2 class="text-2xl font-extrabold text-white">Det 172 Flight & Cadet Standings</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Compare Flight totals and see who is leading the Blazer Corps this semester.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Det 172 Flight & Cadet Standings</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Live Wing-wide Flight totals and Cadet rankings — see who is leading the Blazer Corps right now.</p>
+                </div>
+                <span id="live-sync-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold self-start sm:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Live Wing Sync Active
+                </span>
             </div>
 
             <!-- Flight Standings -->
@@ -2566,6 +2572,9 @@ Email: myEmail@valdosta.edu</pre>
             } catch (err) {
                 console.error('Failed to save state:', err);
             }
+            if (typeof window.syncCadetToCloud === 'function') {
+                window.syncCadetToCloud();
+            }
         }
 
         function loadState() {
@@ -2827,7 +2836,22 @@ Email: myEmail@valdosta.edu</pre>
         }
 
         function renderLeaderboard() {
-            const allCadets = Object.values(appState.cadets);
+            const mergedMap = { ...appState.cadets };
+            if (window.cloudCadetsMap) {
+                Object.entries(window.cloudCadetsMap).forEach(([key, cloudCadet]) => {
+                    if (key === appState.currentCallsign && mergedMap[key]) {
+                        // Keep the higher point total for the active local cadet
+                        if ((cloudCadet.points || 0) > (mergedMap[key].points || 0)) {
+                            mergedMap[key] = { ...mergedMap[key], ...cloudCadet };
+                        }
+                    } else {
+                        mergedMap[key] = cloudCadet;
+                    }
+                });
+            }
+            const allCadets = Object.values(mergedMap).filter(
+                c => !c.semesterId || c.semesterId === appState.semesterId
+            );
 
             const flightGrid = document.getElementById('flight-standings-grid');
             if (flightGrid) {
@@ -2860,7 +2884,7 @@ Email: myEmail@valdosta.edu</pre>
                 tbody.innerHTML = sorted.map((c, idx) => `
                     <tr class="${c.callsign === appState.currentCallsign ? 'bg-red-950/20' : ''}">
                         <td class="py-3.5 px-4 font-extrabold text-white">#${idx + 1}</td>
-                        <td class="py-3.5 px-4 font-bold text-white">${c.callsign}</td>
+                        <td class="py-3.5 px-4 font-bold text-white">${c.callsign} ${c.callsign === appState.currentCallsign ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-red-600/30 text-red-300">YOU</span>' : ''}</td>
                         <td class="py-3.5 px-4"><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-300">${c.asLevel || 'AS100'}</span></td>
                         <td class="py-3.5 px-4 text-slate-300">${c.flight}</td>
                         <td class="py-3.5 px-4 text-amber-400 font-bold">${c.dailyStreak || 0} 🔥</td>
@@ -2976,6 +3000,88 @@ Email: myEmail@valdosta.edu</pre>
         window.onload = function () {
             initApp();
         };
+    </script>
+
+    <!-- Live Wing-Wide Cloud Leaderboard Sync -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        window.cloudCadetsMap = {};
+
+        async function initLiveWingSync() {
+            const badge = document.getElementById('live-sync-badge');
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    if (badge) {
+                        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span>Local Device Mode`;
+                        badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold self-start sm:self-auto';
+                    }
+                    return;
+                }
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'det172-cadet-success';
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+
+                const cadetsCol = collection(db, 'artifacts', appId, 'public', 'data', 'det172_cadets');
+
+                window.syncCadetToCloud = async function () {
+                    if (!auth.currentUser) return;
+                    const cadet = getCurrentCadet();
+                    if (!cadet || !cadet.callsign) return;
+                    const safeDocId = cadet.callsign.replace(/[^a-zA-Z0-9_-]/g, '_');
+                    try {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'det172_cadets', safeDocId), {
+                            callsign: cadet.callsign,
+                            flight: cadet.flight,
+                            asLevel: cadet.asLevel || 'AS100',
+                            points: cadet.points || 0,
+                            dailyStreak: cadet.dailyStreak || 0,
+                            streak: cadet.streak || 0,
+                            semesterId: appState.semesterId,
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                    } catch (err) {
+                        console.error('Cloud sync write error:', err);
+                    }
+                };
+
+                // Initial push if cadet is already signed in
+                await window.syncCadetToCloud();
+
+                // Real-time listener for all cadets across the Wing
+                onSnapshot(cadetsCol, (snapshot) => {
+                    const nextMap = {};
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        if (data && data.callsign) {
+                            nextMap[data.callsign] = data;
+                        }
+                    });
+                    window.cloudCadetsMap = nextMap;
+                    renderLeaderboard();
+                }, (error) => {
+                    console.error('Leaderboard listener error:', error);
+                });
+            } catch (err) {
+                console.error('Live sync init error:', err);
+            }
+        }
+
+        initLiveWingSync();
     </script>
 </body>
 </html>
