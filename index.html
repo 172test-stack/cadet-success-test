@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Det 172 Cadet Success | AFROTC Knowledge & Challenge Hub</title>
+    <meta name="description" content="Official AFROTC Detachment 172 Cadet Success Portal at Valdosta State University (VSU Blazers). Warrior Knowledge, Cadet Handbook, PFRA Calculator, Form 172 Guide, and Live Flight Leaderboard.">
+    <meta name="keywords" content="Det 172, AFROTC Detachment 172, Valdosta State University AFROTC, VSU Blazers AFROTC, Blazer Wing Hub, Cadet Handbook, Warrior Knowledge">
+    <meta name="theme-color" content="#09090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Det 172 HQ">
+    <link rel="icon" type="image/png" href="https://commons.wikimedia.org/wiki/Special:FilePath/AFROTC_Detachment_172_Emblem.png">
+    <link rel="apple-touch-icon" href="https://commons.wikimedia.org/wiki/Special:FilePath/AFROTC_Detachment_172_Emblem.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -290,7 +298,7 @@
                 </div>
             </div>
 
-            <!-- Recent Badges & Quick Action (Original 3-Column Layout) -->
+            <!-- Recent Badges & Quick Action -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="lg:col-span-2 glass-panel rounded-2xl p-6">
                     <div class="flex items-center justify-between mb-4">
@@ -748,30 +756,6 @@
                                 <p class="text-slate-300"><strong class="text-white">Ready, front!</strong> Snap head and eyes forward and drop arm after aligning.</p>
                                 <p class="text-slate-300"><strong class="text-white">Fall in! / Fall out!</strong> Assemble in formation / Leave ranks while remaining nearby.</p>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- KSUB 5B: AFROTC FORM 172 (DEDICATED TAB) -->
-            <div id="ksub-form172" class="ksub-panel hidden space-y-6">
-                <div class="glass-panel rounded-2xl p-6 space-y-4 max-w-3xl">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-file-signature text-amber-400 mr-2"></i>AFROTC Form 172 Walkthrough</h3>
-                        <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Det 172 Guide</span>
-                    </div>
-                    <p class="text-xs text-slate-400">Watch the step-by-step Det 172 video walkthrough on properly completing your AFROTC Form 172.</p>
-                    <div class="aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-black">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/WBdGsvVrgwk" title="AFROTC Form 172 Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div class="p-3.5 rounded-xl bg-navy-950/80 border border-zinc-800 text-slate-300">
-                            <span class="font-bold text-amber-400 block mb-1"><i class="fa-solid fa-circle-check mr-1.5"></i>Before Submission</span>
-                            Double-check all dates, block entries, and required cadet signatures prior to turning in your Form 172.
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-navy-950/80 border border-zinc-800 text-slate-300">
-                            <span class="font-bold text-red-400 block mb-1"><i class="fa-solid fa-user-shield mr-1.5"></i>Chain of Command Review</span>
-                            Route through your Flight Commander / POC chain for endorsement before submitting to Cadre.
                         </div>
                     </div>
                 </div>
@@ -1450,7 +1434,7 @@ Email: myEmail@valdosta.edu</pre>
                 </div>
 
                 <div class="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-slate-400">
-                    <span>Question Bank: <strong id="question-bank-count" class="text-white">38</strong> questions</span>
+                    <span>Question Bank: <strong id="question-bank-count" class="text-white">99</strong> questions</span>
                     <button onclick="openAddQuestionModal()" class="text-red-400 hover:text-red-300 font-semibold">
                         <i class="fa-solid fa-plus mr-1"></i>Add Custom Question
                     </button>
@@ -1732,12 +1716,27 @@ Email: myEmail@valdosta.edu</pre>
                 <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-                Your profile is locked to this device for the current semester to keep flight points fair. Starting a new semester clears current points and unlocks device registration for new AS levels.
+                Your profile is locked to this device for the current semester to keep flight points fair. Starting a new semester clears your local device profile so you can re-register, or you can wipe the live Wing leaderboard when a new semester officially begins.
             </p>
             <div class="space-y-2 pt-2">
                 <button onclick="startNewSemester()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-wider">
-                    <i class="fa-solid fa-rotate mr-1.5"></i>Start New Semester & Unlock Device
+                    <i class="fa-solid fa-rotate mr-1.5"></i>Reset My Device &amp; Switch Callsign
                 </button>
+                <div class="pt-3 border-t border-zinc-800 space-y-2">
+                    <div class="p-2.5 rounded-xl bg-amber-950/35 border border-amber-500/40 text-[11px] text-amber-200 leading-snug">
+                        <span class="font-extrabold uppercase tracking-wider text-amber-400 block mb-0.5">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i>Admin / Cadre Only — Wing-Wide Reset
+                        </span>
+                        WARNING: Clearing the cloud board permanently deletes live leaderboard scores for <strong>all cadets across Det 172</strong>. Do not proceed unless authorized by Cadre/Admin.
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="password" id="admin-wipe-pin" maxlength="10" placeholder="Admin PIN"
+                            class="w-36 px-3 py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-white text-xs focus:outline-none focus:border-amber-500">
+                        <button id="wipe-cloud-btn" onclick="handleWipeCloudLeaderboard()" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-600/20 hover:bg-amber-600 border border-amber-500/50 text-amber-300 hover:text-white font-bold text-xs uppercase tracking-wider transition">
+                            <i class="fa-solid fa-lock mr-1.5"></i>Clear Cloud Board
+                        </button>
+                    </div>
+                </div>
                 <button onclick="closeModal('settings-modal')" class="w-full py-2.5 rounded-xl bg-navy-950 border border-zinc-700 text-slate-300 font-bold text-xs">
                     Close
                 </button>
@@ -1792,7 +1791,7 @@ Email: myEmail@valdosta.edu</pre>
             { category: 'Warrior Knowledge', question: 'Where is Air Force Global Strike Command (AFGSC) headquartered?', options: ['Barksdale AFB, LA', 'Offutt AFB, NE', 'Minot AFB, ND', 'Whiteman AFB, MO'], correct: 0 },
             { category: 'Warrior Knowledge', question: 'Where is Air Force Materiel Command (AFMC) headquartered?', options: ['Robins AFB, GA', 'Wright-Patterson AFB, OH', 'Hurlburt Field, FL', 'Ramstein AB, Germany'], correct: 1 },
 
-            // SPACE FORCE (18 Questions)
+            // SPACE FORCE (20 Questions)
             { category: 'Space Force', question: 'What is the official motto of the U.S. Space Force?', options: ['Semper Fidelis', 'Semper Supra', 'Aim High', 'Above All'], correct: 1 },
             { category: 'Space Force', question: 'What does "Semper Supra" translate to in English?', options: ['Always First', 'Always Ready', 'Always Above', 'Beyond the Stars'], correct: 2 },
             { category: 'Space Force', question: 'Where is Space Training and Readiness Command (STARCOM) headquartered?', options: ['Peterson SFB, CO', 'Patrick SFB, FL', 'Vandenberg SFB, CA', 'Los Angeles AFB, CA'], correct: 1 },
@@ -2965,7 +2964,24 @@ Email: myEmail@valdosta.edu</pre>
             closeModal('settings-modal');
             document.getElementById('returning-cadets-box').classList.add('hidden');
             document.getElementById('auth-modal').classList.remove('hidden');
-            showToast('New semester started! Device unlocked.', 'info');
+            renderAll();
+            showToast('Device unlocked! Enter a new Callsign & Flight.', 'info');
+        }
+
+        const ADMIN_WIPE_PIN = '5208591';
+        async function handleWipeCloudLeaderboard() {
+            const pinInput = document.getElementById('admin-wipe-pin');
+            const enteredPin = pinInput ? pinInput.value.trim() : '';
+            if (enteredPin !== ADMIN_WIPE_PIN) {
+                showToast('WARNING: Access Denied. Admin/Cadre PIN required to clear the Wing leaderboard.', 'error');
+                return;
+            }
+
+            if (pinInput) pinInput.value = '';
+            if (typeof window.wipeCloudLeaderboard === 'function') {
+                await window.wipeCloudLeaderboard();
+            }
+            startNewSemester();
         }
 
         function initApp() {
@@ -3002,26 +3018,31 @@ Email: myEmail@valdosta.edu</pre>
         };
     </script>
 
-    <!-- Live Wing-Wide Cloud Leaderboard Sync -->
+    <!-- Live Wing-Wide Cloud Leaderboard Sync (Blazer Wing Hub Firebase) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         window.cloudCadetsMap = {};
 
         async function initLiveWingSync() {
             const badge = document.getElementById('live-sync-badge');
             try {
-                if (typeof __firebase_config === 'undefined') {
-                    if (badge) {
-                        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span>Local Device Mode`;
-                        badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold self-start sm:self-auto';
-                    }
-                    return;
-                }
+                const defaultFirebaseConfig = {
+                    apiKey: "AIzaSyAsMlnv4aLdnJb1Ozv9QzIPzCKOvu2jFAc",
+                    authDomain: "blazer-wing-hub.firebaseapp.com",
+                    projectId: "blazer-wing-hub",
+                    storageBucket: "blazer-wing-hub.firebasestorage.app",
+                    messagingSenderId: "849059994420",
+                    appId: "1:849059994420:web:5a38e6d124ebed0bf82423",
+                    measurementId: "G-1Z3N7RQX47"
+                };
 
-                const firebaseConfig = JSON.parse(__firebase_config);
+                const firebaseConfig = typeof __firebase_config !== 'undefined'
+                    ? JSON.parse(__firebase_config)
+                    : defaultFirebaseConfig;
+
                 const appId = typeof __app_id !== 'undefined' ? __app_id : 'det172-cadet-success';
                 const app = initializeApp(firebaseConfig);
                 const auth = getAuth(app);
@@ -3039,7 +3060,7 @@ Email: myEmail@valdosta.edu</pre>
                 const cadetsCol = collection(db, 'artifacts', appId, 'public', 'data', 'det172_cadets');
 
                 window.syncCadetToCloud = async function () {
-                    if (!auth.currentUser) return;
+                    if (!auth.currentUser || typeof getCurrentCadet !== 'function') return;
                     const cadet = getCurrentCadet();
                     if (!cadet || !cadet.callsign) return;
                     const safeDocId = cadet.callsign.replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -3062,6 +3083,24 @@ Email: myEmail@valdosta.edu</pre>
                 // Initial push if cadet is already signed in
                 await window.syncCadetToCloud();
 
+                window.wipeCloudLeaderboard = async function () {
+                    if (!auth.currentUser) return;
+                    try {
+                        const snap = await getDocs(cadetsCol);
+                        const deletions = [];
+                        snap.forEach((docSnap) => {
+                            deletions.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'det172_cadets', docSnap.id)));
+                        });
+                        await Promise.all(deletions);
+                        window.cloudCadetsMap = {};
+                        renderLeaderboard();
+                        showToast('Live cloud leaderboard cleared for the new semester!', 'success');
+                    } catch (err) {
+                        console.error('Cloud wipe error:', err);
+                        showToast('Could not clear cloud leaderboard.', 'error');
+                    }
+                };
+
                 // Real-time listener for all cadets across the Wing
                 onSnapshot(cadetsCol, (snapshot) => {
                     const nextMap = {};
@@ -3078,6 +3117,10 @@ Email: myEmail@valdosta.edu</pre>
                 });
             } catch (err) {
                 console.error('Live sync init error:', err);
+                if (badge) {
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span>Local Device Mode`;
+                    badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold self-start sm:self-auto';
+                }
             }
         }
 
